@@ -1125,7 +1125,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
                     <div class="personal-icon">📌</div>
                     <div>
                         <div class="personal-title" id="personalCardTitle">یادداشت‌های من</div>
-                        <div class="personal-subtitle" id="personalCardSub">تاریخ‌ها و مناسبت‌های شخصی خود را ثبت کنید</div>
+                        <div class="personal-subtitle" id="personalCardSub">تاریخ‌ها و مناسبت‌های شخصی خود را ثبت کنید (گذشته‌ها خودکار حذف می‌شوند)</div>
                     </div>
                 </div>
                 <button class="add-personal-btn" id="addPersonalBtn">
@@ -1270,7 +1270,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             worldCardTitle: 'مناسبت‌های جهانی', worldCardSub: 'رویدادهای بین‌المللی',
             personalTitle: 'مناسبت‌های شخصی',
             personalCardTitle: 'یادداشت‌های من',
-            personalCardSub: 'تاریخ‌ها و مناسبت‌های شخصی خود را ثبت کنید',
+            personalCardSub: 'تاریخ‌ها و مناسبت‌های شخصی خود را ثبت کنید (گذشته‌ها خودکار حذف می‌شوند)',
             personalModalTitle: 'افزودن مناسبت شخصی',
             personalModalSub: 'تاریخ و توضیحات مناسبت خود را وارد کنید',
             personalDateLabel: 'تاریخ',
@@ -1321,7 +1321,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             worldCardTitle: 'World Events', worldCardSub: 'International Events',
             personalTitle: 'Personal Events',
             personalCardTitle: 'My Notes',
-            personalCardSub: 'Save your personal dates and events',
+            personalCardSub: 'Save your personal dates and events (past ones are auto-deleted)',
             personalModalTitle: 'Add Personal Event',
             personalModalSub: 'Enter the date and description of your event',
             personalDateLabel: 'Date',
@@ -1372,7 +1372,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             worldCardTitle: 'المناسبات العالمية', worldCardSub: 'الأحداث الدولية',
             personalTitle: 'مناسباتي الشخصية',
             personalCardTitle: 'ملاحظاتي',
-            personalCardSub: 'احفظ تواريخك ومناسباتك الشخصية',
+            personalCardSub: 'احفظ تواريخك ومناسباتك الشخصية (تُحذف الماضية تلقائياً)',
             personalModalTitle: 'إضافة مناسبة شخصية',
             personalModalSub: 'أدخل تاريخ ووصف مناسبتك',
             personalDateLabel: 'التاريخ',
@@ -1601,14 +1601,11 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         return [jy, jm, jd];
     }
 
-    // تابع کمکی: ساخت رشته تاریخ میلادی با ترتیب درست برای هر زبان
     function formatGregorianDate(d, m, y, lang) {
         const monthName = MONTHS[lang].gregorian[parseInt(m) - 1];
         if (lang === 'en') {
-            // انگلیسی: Month Day, Year
             return `${monthName} ${toLocaleNum(d, lang)}, ${toLocaleNum(y, lang)}`;
         } else {
-            // فارسی و عربی: Day Month Year
             return `${toLocaleNum(d, lang)} ${monthName} ${toLocaleNum(y, lang)}`;
         }
     }
@@ -1880,6 +1877,27 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         });
     }
 
+    // تابع جدید برای پاک کردن مناسبت‌های گذشته
+    function cleanOldPersonalEvents() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Tehran',
+            year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(now);
+        const get = (tp) => parts.find(p => p.type === tp)?.value || '';
+        const todayStr = `${get('year')}-${get('month')}-${get('day')}`;
+
+        const initialCount = PERSONAL_EVENTS.length;
+        PERSONAL_EVENTS = PERSONAL_EVENTS.filter(ev => ev.date >= todayStr);
+
+        if (PERSONAL_EVENTS.length !== initialCount) {
+            saveData(STORAGE_KEYS.personal, PERSONAL_EVENTS);
+        }
+    }
+
+    // فراخوانی تابع پاک‌سازی قبل از رندر
+    cleanOldPersonalEvents();
+
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
@@ -2147,4 +2165,4 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
 })();
 </script>
 </body>
-      </html>
+  </html>
