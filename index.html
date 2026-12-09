@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Time in World | ساعت و تاریخ زنده کشورهای جهان</title>
-<meta name="description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری، مناسبت‌های جهانی و مذهبی — همه در یک نگاه. Time in World - Live world clock.">
-<meta name="keywords" content="ساعت جهانی, ساعت زنده, وقت تهران, تاریخ شمسی, تقویم قمری, مناسبت‌ها, world clock, time in world, live clock, ساعت کشورها">
+<meta name="description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، مناسبت‌های شخصی و جهانی — همه در یک نگاه.">
+<meta name="keywords" content="ساعت جهانی, ساعت زنده, وقت تهران, تاریخ شمسی, مناسبت‌ها, world clock, time in world, live clock, ساعت کشورها">
 <meta name="author" content="P.T">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="language" content="Persian">
@@ -14,22 +14,22 @@
 <meta name="google-site-verification" content="ov_-mSo8RlyC5uygdOj1x7rpWULJNLaK7E_l0Jd7Lt0" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="Time in World | ساعت و تاریخ زنده کشورهای جهان">
-<meta property="og:description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه.">
+<meta property="og:description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، مناسبت‌های شخصی و جهانی — همه در یک نگاه.">
 <meta property="og:site_name" content="Time in World">
 <meta property="og:locale" content="fa_IR">
-<meta property="og:url" content="https://timeinworld.github.io/">
+<meta property="og:url" content="https://timeinworld.github.io/Timeinworld/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Time in World | ساعت و تاریخ زنده کشورهای جهان">
-<meta name="twitter:description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی.">
-<link rel="canonical" href="https://timeinworld.github.io/">
+<meta name="twitter:description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، مناسبت‌های شخصی و جهانی.">
+<link rel="canonical" href="https://timeinworld.github.io/Timeinworld/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕐</text></svg>">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Time in World",
-  "url": "https://timeinworld.github.io/",
-  "description": "ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی.",
+  "url": "https://timeinworld.github.io/Timeinworld/",
+  "description": "ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، مناسبت‌های شخصی و جهانی.",
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "Any",
   "inLanguage": "fa",
@@ -344,21 +344,6 @@ body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
     background: var(--card-accent, linear-gradient(90deg, var(--navy-600), var(--accent-cyan)));
 }
 
-.clock-card::after {
-    content: "";
-    position: absolute;
-    top: -50%; right: -50%;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: var(--card-glow, rgba(0, 212, 255, 0.08));
-    filter: blur(40px);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.clock-card:hover::after { opacity: 1; }
-
 .card-header {
     display: flex;
     justify-content: space-between;
@@ -428,7 +413,6 @@ body[dir="ltr"] .time-display { text-align: left; }
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--text-secondary);
-    direction: ltr;
     text-align: right;
     margin-bottom: 1rem;
     position: relative;
@@ -462,7 +446,6 @@ body[dir="ltr"] .date-display { text-align: left; }
 }
 
 .cal-badge svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
-.cal-badge.hijri { background: rgba(78, 205, 196, 0.1); color: #0d7a6f; }
 .cal-badge.shamsi { background: rgba(255, 179, 71, 0.12); color: #a86a00; }
 
 .events-section { margin-top: 3rem; }
@@ -543,6 +526,339 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
 
 .event-item .value { font-weight: 700; color: var(--navy-800); }
 
+/* ========== بخش مناسبت‌های شخصی ========== */
+.personal-section { margin-top: 3rem; }
+
+.personal-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 212, 255, 0.15);
+    box-shadow: var(--shadow-md);
+}
+
+.personal-card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-mint));
+}
+
+body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
+
+.personal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.personal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.personal-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(78, 205, 196, 0.15));
+    flex-shrink: 0;
+}
+
+.personal-title { font-size: 1.15rem; font-weight: 700; color: var(--navy-800); }
+.personal-subtitle { font-size: 0.8rem; color: var(--text-secondary); }
+
+.add-personal-btn {
+    padding: 0.6rem 1.3rem;
+    border-radius: 100px;
+    border: none;
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.2);
+}
+
+.add-personal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(10, 22, 40, 0.3);
+}
+
+.personal-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.personal-event-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.12);
+    transition: all 0.2s;
+    font-size: 0.88rem;
+}
+
+.personal-event-item.today {
+    background: linear-gradient(135deg, rgba(255, 179, 71, 0.15), rgba(255, 127, 80, 0.15));
+    border-color: rgba(255, 179, 71, 0.4);
+    animation: todayGlow 2s ease infinite;
+}
+
+@keyframes todayGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 179, 71, 0.3); }
+    50% { box-shadow: 0 0 0 6px rgba(255, 179, 71, 0); }
+}
+
+.personal-event-date {
+    font-weight: 700;
+    color: var(--navy-800);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.personal-event-date .today-tag {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-coral));
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+}
+
+.personal-event-desc {
+    flex: 1;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.personal-event-delete {
+    background: rgba(255, 107, 157, 0.1);
+    color: #c71f5a;
+    border: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.personal-event-delete:hover {
+    background: rgba(255, 107, 157, 0.25);
+    transform: scale(1.1);
+}
+
+.personal-empty {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.personal-empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}
+
+/* مودال افزودن مناسبت شخصی */
+.personal-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.7);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.personal-modal-overlay.active { display: flex; }
+
+.personal-modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.personal-modal h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.personal-modal .personal-modal-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.personal-close {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10, 22, 40, 0.06);
+    color: var(--navy-800);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.personal-close:hover {
+    background: rgba(255, 107, 157, 0.15);
+    color: var(--accent-rose);
+    transform: rotate(90deg);
+}
+
+.personal-field { margin-bottom: 1.2rem; }
+
+.personal-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy-800);
+    margin-bottom: 0.4rem;
+}
+
+.personal-field input,
+.personal-field textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid rgba(10, 22, 40, 0.1);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--bg);
+    transition: all 0.2s;
+    outline: none;
+}
+
+.personal-field input:focus,
+.personal-field textarea:focus {
+    border-color: var(--navy-500);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(42, 74, 117, 0.08);
+}
+
+.personal-field textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+.personal-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(10, 22, 40, 0.08);
+}
+
+.personal-actions button {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.personal-btn-save {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.25);
+}
+
+.personal-btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10, 22, 40, 0.3);
+}
+
+.personal-btn-cancel {
+    background: rgba(10, 22, 40, 0.06);
+    color: var(--navy-800);
+}
+
+.personal-btn-cancel:hover { background: rgba(10, 22, 40, 0.12); }
+
+.personal-status {
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: none;
+}
+
+.personal-status.success {
+    display: block;
+    background: rgba(52, 211, 153, 0.15);
+    color: #0d7a5a;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.personal-status.error {
+    display: block;
+    background: rgba(255, 107, 157, 0.15);
+    color: #c71f5a;
+    border: 1px solid rgba(255, 107, 157, 0.3);
+}
+
+/* فوتر */
 .footer {
     margin-top: 4rem;
     padding: 2rem 0 1rem;
@@ -581,6 +897,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     margin-bottom: 1rem;
 }
 
+/* استایل‌های پنل مدیریت */
 .admin-overlay {
     position: fixed;
     inset: 0;
@@ -593,7 +910,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     padding: 1rem;
     animation: fadeIn 0.3s ease;
 }
-
 .admin-overlay.active { display: flex; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
@@ -609,216 +925,69 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     position: relative;
     animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 @keyframes modalIn {
     from { opacity: 0; transform: translateY(30px) scale(0.95); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .admin-modal h2 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--navy-800);
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 1.6rem; font-weight: 800; color: var(--navy-800);
+    margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
 }
-
-.admin-modal .admin-subtitle {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-}
-
+.admin-modal .admin-subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
 .admin-close {
-    position: absolute;
-    top: 1rem; left: 1rem;
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(10, 22, 40, 0.06);
-    color: var(--navy-800);
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    font-family: inherit;
+    position: absolute; top: 1rem; left: 1rem; width: 36px; height: 36px;
+    border-radius: 50%; border: none; background: rgba(10, 22, 40, 0.06);
+    color: var(--navy-800); font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-family: inherit;
 }
-
-.admin-close:hover {
-    background: rgba(255, 107, 157, 0.15);
-    color: var(--accent-rose);
-    transform: rotate(90deg);
-}
-
+.admin-close:hover { background: rgba(255, 107, 157, 0.15); color: var(--accent-rose); transform: rotate(90deg); }
 .admin-field { margin-bottom: 1.2rem; }
-
-.admin-field label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--navy-800);
-    margin-bottom: 0.4rem;
+.admin-field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--navy-800); margin-bottom: 0.4rem; }
+.admin-field input, .admin-field textarea, .admin-field select {
+    width: 100%; padding: 0.75rem 1rem; border: 2px solid rgba(10, 22, 40, 0.1);
+    border-radius: var(--radius-md); font-family: inherit; font-size: 0.9rem;
+    color: var(--text-primary); background: var(--bg); transition: all 0.2s; outline: none;
 }
-
-.admin-field input,
-.admin-field textarea,
-.admin-field select {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 2px solid rgba(10, 22, 40, 0.1);
-    border-radius: var(--radius-md);
-    font-family: inherit;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    background: var(--bg);
-    transition: all 0.2s;
-    outline: none;
+.admin-field input:focus, .admin-field textarea:focus, .admin-field select:focus {
+    border-color: var(--navy-500); background: #fff; box-shadow: 0 0 0 4px rgba(42, 74, 117, 0.08);
 }
-
-.admin-field input:focus,
-.admin-field textarea:focus,
-.admin-field select:focus {
-    border-color: var(--navy-500);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(42, 74, 117, 0.08);
-}
-
 .admin-field textarea {
-    min-height: 180px;
-    resize: vertical;
-    direction: ltr;
-    text-align: left;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.85rem;
-    line-height: 1.6;
+    min-height: 180px; resize: vertical; direction: ltr; text-align: left;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 0.85rem; line-height: 1.6;
 }
-
 .admin-btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-md);
-    border: none;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
+    padding: 0.75rem 1.5rem; border-radius: var(--radius-md); border: none;
+    font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    transition: all 0.25s; display: inline-flex; align-items: center; gap: 0.4rem;
 }
-
 .admin-btn-primary {
-    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
-    color: #fff;
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); color: #fff;
     box-shadow: 0 4px 12px rgba(10, 22, 40, 0.25);
 }
-
 .admin-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10, 22, 40, 0.3); }
 .admin-btn-secondary { background: rgba(10, 22, 40, 0.06); color: var(--navy-800); }
 .admin-btn-secondary:hover { background: rgba(10, 22, 40, 0.12); }
 .admin-btn-danger { background: rgba(255, 107, 157, 0.15); color: #c71f5a; }
 .admin-btn-danger:hover { background: rgba(255, 107, 157, 0.25); }
-
-.admin-actions {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(10, 22, 40, 0.08);
-}
-
-.admin-status {
-    padding: 0.6rem 1rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-top: 1rem;
-    display: none;
-}
-
-.admin-status.success {
-    display: block;
-    background: rgba(52, 211, 153, 0.15);
-    color: #0d7a5a;
-    border: 1px solid rgba(52, 211, 153, 0.3);
-}
-
-.admin-status.error {
-    display: block;
-    background: rgba(255, 107, 157, 0.15);
-    color: #c71f5a;
-    border: 1px solid rgba(255, 107, 157, 0.3);
-}
-
+.admin-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(10, 22, 40, 0.08); }
+.admin-status { padding: 0.6rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; margin-top: 1rem; display: none; }
+.admin-status.success { display: block; background: rgba(52, 211, 153, 0.15); color: #0d7a5a; border: 1px solid rgba(52, 211, 153, 0.3); }
+.admin-status.error { display: block; background: rgba(255, 107, 157, 0.15); color: #c71f5a; border: 1px solid rgba(255, 107, 157, 0.3); }
 .password-screen { text-align: center; padding: 1rem 0; }
-
-.password-screen .lock-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    animation: lockBounce 2s ease infinite;
-}
-
-@keyframes lockBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-.password-screen input {
-    max-width: 300px;
-    margin: 0 auto 1rem;
-    display: block;
-    text-align: center;
-    letter-spacing: 4px;
-    font-size: 1.1rem;
-    padding: 0.9rem 1rem;
-}
-
+.password-screen .lock-icon { font-size: 3rem; margin-bottom: 1rem; animation: lockBounce 2s ease infinite; }
+@keyframes lockBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.password-screen input { max-width: 300px; margin: 0 auto 1rem; display: block; text-align: center; letter-spacing: 4px; font-size: 1.1rem; padding: 0.9rem 1rem; }
 .admin-editor { display: none; }
 .admin-editor.active { display: block; }
-
-.admin-tabs {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid rgba(10, 22, 40, 0.08);
-    padding-bottom: 0.5rem;
-    flex-wrap: wrap;
-}
-
-.admin-tab {
-    padding: 0.5rem 1rem;
-    border: none;
-    background: transparent;
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    cursor: pointer;
-    border-radius: var(--radius-sm);
-    transition: all 0.2s;
-}
-
+.admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid rgba(10, 22, 40, 0.08); padding-bottom: 0.5rem; flex-wrap: wrap; }
+.admin-tab { padding: 0.5rem 1rem; border: none; background: transparent; font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; border-radius: var(--radius-sm); transition: all 0.2s; }
 .admin-tab:hover { background: rgba(10, 22, 40, 0.05); }
 .admin-tab.active { background: var(--navy-800); color: #fff; }
 .admin-tab-content { display: none; }
 .admin-tab-content.active { display: block; }
-
-.admin-info-box {
-    background: rgba(0, 212, 255, 0.06);
-    border: 1px solid rgba(0, 212, 255, 0.2);
-    border-radius: var(--radius-md);
-    padding: 0.9rem 1rem;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    line-height: 1.7;
-}
-
+.admin-info-box { background: rgba(0, 212, 255, 0.06); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: var(--radius-md); padding: 0.9rem 1rem; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7; }
 .admin-info-box strong { color: var(--navy-800); }
 
 @media (max-width: 768px) {
@@ -835,20 +1004,22 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     body[dir="ltr"] .lang-switcher { left: 0.75rem; }
     .lang-btn { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
     .header { padding-top: 3rem; }
+    .personal-header { flex-direction: column; align-items: stretch; }
+    .add-personal-btn { justify-content: center; }
 }
 
 @media (max-width: 480px) {
     .clock-grid { grid-template-columns: 1fr; }
     .header h1 { font-size: 2rem; }
     .time-display { font-size: 2.6rem; }
+    .personal-event-item { flex-direction: column; align-items: stretch; }
+    .personal-event-date { justify-content: space-between; }
+    .personal-event-delete { align-self: flex-end; }
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--navy-500), var(--navy-700));
-    border-radius: 5px;
-}
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--navy-500), var(--navy-700)); border-radius: 5px; }
 </style>
 </head>
 <body>
@@ -866,7 +1037,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
             <span id="badgeText">LIVE • WORLD CLOCK</span>
         </div>
         <h1 id="siteTitle">Time in World</h1>
-        <p class="subtitle" id="siteSubtitle">ساعت، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه</p>
+        <p class="subtitle" id="siteSubtitle">ساعت، تاریخ شمسی و میلادی و مناسبت‌های جهانی — همه در یک نگاه</p>
     </header>
 
     <div class="controls-bar">
@@ -923,30 +1094,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
                 </div>
             </div>
 
-            <div class="event-card" style="--event-accent: linear-gradient(180deg, var(--accent-emerald), var(--accent-mint)); --event-bg: rgba(52, 211, 153, 0.12);">
-                <div class="event-header">
-                    <div class="event-icon">🌙</div>
-                    <div>
-                        <div class="event-title" id="hijriCardTitle">تقویم هجری قمری</div>
-                        <div class="event-subtitle" id="hijriCardSub">جهان اسلام</div>
-                    </div>
-                </div>
-                <div class="event-list">
-                    <div class="event-item">
-                        <span class="label" id="hijriLabelDate">تاریخ قمری</span>
-                        <span class="value" id="hijriDate">—</span>
-                    </div>
-                    <div class="event-item">
-                        <span class="label" id="hijriLabelMonth">ماه قمری</span>
-                        <span class="value" id="hijriMonth">—</span>
-                    </div>
-                    <div class="event-item">
-                        <span class="label" id="hijriLabelEvent">مناسبت مذهبی</span>
-                        <span class="value" id="hijriEvent">—</span>
-                    </div>
-                </div>
-            </div>
-
             <div class="event-card" style="--event-accent: linear-gradient(180deg, var(--accent-violet), var(--accent-rose)); --event-bg: rgba(167, 139, 250, 0.12);">
                 <div class="event-header">
                     <div class="event-icon">🎉</div>
@@ -966,6 +1113,30 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         </div>
     </div>
 
+    <!-- ========== بخش مناسبت‌های شخصی ========== -->
+    <div class="personal-section">
+        <div class="section-title">
+            <span id="personalTitle">مناسبت‌های شخصی</span>
+            <span class="count" id="personalCount">0</span>
+        </div>
+        <div class="personal-card">
+            <div class="personal-header">
+                <div class="personal-header-left">
+                    <div class="personal-icon">📌</div>
+                    <div>
+                        <div class="personal-title" id="personalCardTitle">یادداشت‌های من</div>
+                        <div class="personal-subtitle" id="personalCardSub">تاریخ‌ها و مناسبت‌های شخصی خود را ثبت کنید</div>
+                    </div>
+                </div>
+                <button class="add-personal-btn" id="addPersonalBtn">
+                    <span>＋</span>
+                    <span id="addPersonalText">افزودن مناسبت</span>
+                </button>
+            </div>
+            <div class="personal-events-list" id="personalEventsList"></div>
+        </div>
+    </div>
+
     <footer class="footer">
         <div style="display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: center;">
             <span id="footerMade">ساخته شده با <span class="heart">♥</span> برای <strong>Time in World</strong></span>
@@ -979,6 +1150,32 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         </div>
     </footer>
 
+</div>
+
+<!-- ========== مودال افزودن مناسبت شخصی ========== -->
+<div class="personal-modal-overlay" id="personalModalOverlay">
+    <div class="personal-modal">
+        <button class="personal-close" id="personalClose">✕</button>
+        <h2>📌 <span id="personalModalTitle">افزودن مناسبت شخصی</span></h2>
+        <div class="personal-modal-sub" id="personalModalSub">تاریخ و توضیحات مناسبت خود را وارد کنید</div>
+
+        <div class="personal-field">
+            <label id="personalDateLabel">تاریخ</label>
+            <input type="date" id="personalDateInput">
+        </div>
+
+        <div class="personal-field">
+            <label id="personalDescLabel">توضیحات</label>
+            <textarea id="personalDescInput" placeholder="مثلاً: تولد مادرم، سالگرد ازدواج، جلسه مهم..."></textarea>
+        </div>
+
+        <div class="personal-actions">
+            <button class="personal-btn-save" id="personalSaveBtn">💾 ذخیره</button>
+            <button class="personal-btn-cancel" id="personalCancelBtn">انصراف</button>
+        </div>
+
+        <div class="personal-status" id="personalStatus"></div>
+    </div>
 </div>
 
 <div class="admin-overlay" id="adminOverlay">
@@ -1061,7 +1258,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     const TRANSLATIONS = {
         fa: {
             siteTitle: 'Time in World',
-            siteSubtitle: 'ساعت، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه',
+            siteSubtitle: 'ساعت، تاریخ شمسی و میلادی و مناسبت‌های جهانی — همه در یک نگاه',
             badge: 'LIVE • WORLD CLOCK',
             searchPlaceholder: 'جستجوی شهر یا کشور...',
             filterAll: 'همه', filterAsia: 'آسیا', filterEurope: 'اروپا',
@@ -1070,16 +1267,29 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
             eventsTitle: 'تاریخ و مناسبت‌های امروز',
             shamsiCardTitle: 'تقویم هجری شمسی', shamsiCardSub: 'ایران و افغانستان',
             shamsiLabelDate: 'تاریخ امروز', shamsiLabelWeekday: 'روز هفته', shamsiLabelSeason: 'فصل',
-            hijriCardTitle: 'تقویم هجری قمری', hijriCardSub: 'جهان اسلام',
-            hijriLabelDate: 'تاریخ قمری', hijriLabelMonth: 'ماه قمری', hijriLabelEvent: 'مناسبت مذهبی',
             worldCardTitle: 'مناسبت‌های جهانی', worldCardSub: 'رویدادهای بین‌المللی',
+            personalTitle: 'مناسبت‌های شخصی',
+            personalCardTitle: 'یادداشت‌های من',
+            personalCardSub: 'تاریخ‌ها و مناسبت‌های شخصی خود را ثبت کنید',
+            personalModalTitle: 'افزودن مناسبت شخصی',
+            personalModalSub: 'تاریخ و توضیحات مناسبت خود را وارد کنید',
+            personalDateLabel: 'تاریخ',
+            personalDescLabel: 'توضیحات',
+            personalSaveBtn: '💾 ذخیره',
+            personalCancelBtn: 'انصراف',
+            personalEmpty: 'هنوز مناسبت شخصی ثبت نکرده‌اید. روی دکمه بالا کلیک کنید.',
+            personalToday: 'امروز!',
+            personalDelete: 'حذف',
+            personalSuccess: '✅ مناسبت شخصی ذخیره شد',
+            personalError: '❌ لطفاً تاریخ و توضیحات را وارد کنید',
+            personalConfirmDelete: 'آیا از حذف این مناسبت مطمئن هستید؟',
+            addPersonalText: 'افزودن مناسبت',
             footerMade: 'ساخته شده با ♥ برای <strong>Time in World</strong>',
             footerAuthor: 'سازنده: P.T',
             footerNote: 'به‌روزرسانی خودکار هر ثانیه',
-            shamsiShort: 'شمسی', hijriShort: 'قمری',
+            shamsiShort: 'شمسی',
             noResult: 'نتیجه‌ای برای جستجوی شما یافت نشد',
             noWorldEvent: 'مناسبت بین‌المللی ثبت نشده',
-            noHijriEvent: 'مناسبت خاصی ثبت نشده',
             worldEvent: 'مناسبت جهانی',
             adminLoginTitle: 'پنل مدیریت', adminLoginSub: 'لطفاً رمز عبور را وارد کنید',
             loginBtnText: 'ورود به پنل',
@@ -1099,7 +1309,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         },
         en: {
             siteTitle: 'Time in World',
-            siteSubtitle: 'Live clock, Gregorian, Hijri and Persian calendars, world events — all in one glance',
+            siteSubtitle: 'Live clock, Gregorian and Persian calendars, world events — all in one glance',
             badge: 'LIVE • WORLD CLOCK',
             searchPlaceholder: 'Search city or country...',
             filterAll: 'All', filterAsia: 'Asia', filterEurope: 'Europe',
@@ -1108,16 +1318,29 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
             eventsTitle: "Today's Dates & Events",
             shamsiCardTitle: 'Persian Calendar', shamsiCardSub: 'Iran and Afghanistan',
             shamsiLabelDate: "Today's Date", shamsiLabelWeekday: 'Weekday', shamsiLabelSeason: 'Season',
-            hijriCardTitle: 'Hijri Calendar', hijriCardSub: 'Islamic World',
-            hijriLabelDate: 'Hijri Date', hijriLabelMonth: 'Hijri Month', hijriLabelEvent: 'Religious Event',
             worldCardTitle: 'World Events', worldCardSub: 'International Events',
+            personalTitle: 'Personal Events',
+            personalCardTitle: 'My Notes',
+            personalCardSub: 'Save your personal dates and events',
+            personalModalTitle: 'Add Personal Event',
+            personalModalSub: 'Enter the date and description of your event',
+            personalDateLabel: 'Date',
+            personalDescLabel: 'Description',
+            personalSaveBtn: '💾 Save',
+            personalCancelBtn: 'Cancel',
+            personalEmpty: "You haven't added any personal events yet. Click the button above.",
+            personalToday: 'Today!',
+            personalDelete: 'Delete',
+            personalSuccess: '✅ Personal event saved',
+            personalError: '❌ Please enter both date and description',
+            personalConfirmDelete: 'Are you sure you want to delete this event?',
+            addPersonalText: 'Add Event',
             footerMade: 'Made with ♥ for <strong>Time in World</strong>',
             footerAuthor: 'By: P.T',
             footerNote: 'Auto-updates every second',
-            shamsiShort: 'Persian', hijriShort: 'Hijri',
+            shamsiShort: 'Persian',
             noResult: 'No results found for your search',
             noWorldEvent: 'No international event today',
-            noHijriEvent: 'No event recorded',
             worldEvent: 'World Event',
             adminLoginTitle: 'Admin Panel', adminLoginSub: 'Please enter the password',
             loginBtnText: 'Login',
@@ -1137,7 +1360,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         },
         ar: {
             siteTitle: 'الوقت في العالم',
-            siteSubtitle: 'الساعة والتاريخ الميلادي والهجري والشمسي والمناسبات العالمية — كل ذلك في لمحة',
+            siteSubtitle: 'الساعة والتاريخ الميلادي والشمسي والمناسبات العالمية — كل ذلك في لمحة',
             badge: 'مباشر • الساعة العالمية',
             searchPlaceholder: 'ابحث عن مدينة أو دولة...',
             filterAll: 'الكل', filterAsia: 'آسيا', filterEurope: 'أوروبا',
@@ -1146,16 +1369,29 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
             eventsTitle: 'تاريخ ومناسبات اليوم',
             shamsiCardTitle: 'التقويم الشمسي', shamsiCardSub: 'إيران وأفغانستان',
             shamsiLabelDate: 'تاريخ اليوم', shamsiLabelWeekday: 'اليوم', shamsiLabelSeason: 'الفصل',
-            hijriCardTitle: 'التقويم الهجري', hijriCardSub: 'العالم الإسلامي',
-            hijriLabelDate: 'التاريخ الهجري', hijriLabelMonth: 'الشهر الهجري', hijriLabelEvent: 'المناسبة الدينية',
             worldCardTitle: 'المناسبات العالمية', worldCardSub: 'الأحداث الدولية',
+            personalTitle: 'مناسباتي الشخصية',
+            personalCardTitle: 'ملاحظاتي',
+            personalCardSub: 'احفظ تواريخك ومناسباتك الشخصية',
+            personalModalTitle: 'إضافة مناسبة شخصية',
+            personalModalSub: 'أدخل تاريخ ووصف مناسبتك',
+            personalDateLabel: 'التاريخ',
+            personalDescLabel: 'الوصف',
+            personalSaveBtn: '💾 حفظ',
+            personalCancelBtn: 'إلغاء',
+            personalEmpty: 'لم تضف أي مناسبة شخصية بعد. اضغط على الزر أعلاه.',
+            personalToday: 'اليوم!',
+            personalDelete: 'حذف',
+            personalSuccess: '✅ تم حفظ المناسبة الشخصية',
+            personalError: '❌ يرجى إدخال التاريخ والوصف',
+            personalConfirmDelete: 'هل أنت متأكد من حذف هذه المناسبة؟',
+            addPersonalText: 'إضافة مناسبة',
             footerMade: 'صُنع بـ ♥ لـ <strong>Time in World</strong>',
             footerAuthor: 'المطور: P.T',
             footerNote: 'تحديث تلقائي كل ثانية',
-            shamsiShort: 'شمسي', hijriShort: 'هجري',
+            shamsiShort: 'شمسي',
             noResult: 'لا توجد نتائج لبحثك',
             noWorldEvent: 'لا توجد مناسبة دولية اليوم',
-            noHijriEvent: 'لا توجد مناسبة مسجلة',
             worldEvent: 'مناسبة عالمية',
             adminLoginTitle: 'لوحة الإدارة', adminLoginSub: 'الرجاء إدخال كلمة المرور',
             loginBtnText: 'دخول',
@@ -1220,17 +1456,14 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     const MONTHS = {
         fa: {
             jalali: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
-            hijri: ['محرم', 'صفر', 'ربیع‌الاول', 'ربیع‌الثانی', 'جمادی‌الاول', 'جمادی‌الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذی‌القعده', 'ذی‌الحجه'],
             gregorian: ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر']
         },
         en: {
             jalali: ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'],
-            hijri: ['Muharram', 'Safar', 'Rabi I', 'Rabi II', 'Jumada I', 'Jumada II', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul-Qadah', 'Dhul-Hijjah'],
             gregorian: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
         },
         ar: {
             jalali: ['فarvardin', 'أرديبهشت', 'خرداد', 'تير', 'مرداد', 'شهريور', 'مهر', 'آبان', 'آذر', 'دي', 'بهمن', 'إسفند'],
-            hijri: ['محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
             gregorian: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
         }
     };
@@ -1259,24 +1492,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
             return c;
         }).join('');
     }
-
-    const HIJRI_EVENTS_ML = {
-        '1-1': { fa: 'محرم - آغاز سال قمری', en: 'Muharram - Islamic New Year', ar: 'محرم - بداية السنة الهجرية' },
-        '1-9': { fa: 'تاسوعای حسینی', en: 'Tasua of Husayn', ar: 'تاسوعاء الحسين' },
-        '1-10': { fa: 'عاشورای حسینی', en: 'Ashura of Husayn', ar: 'عاشوراء الحسين' },
-        '2-20': { fa: 'اربعین', en: 'Arbaeen', ar: 'الأربعين' },
-        '3-12': { fa: 'میلاد پیامبر (اهل سنت)', en: 'Prophet Birthday (Sunni)', ar: 'مولد النبي (سني)' },
-        '3-17': { fa: 'میلاد پیامبر (شیعه)', en: 'Prophet Birthday (Shia)', ar: 'مولد النبي (شيعي)' },
-        '7-27': { fa: 'شب معراج', en: 'Isra and Miraj', ar: 'الإسراء والمعراج' },
-        '8-15': { fa: 'نیمه شعبان - میلاد امام زمان', en: 'Mid-Shaban - Imam Mahdi Birthday', ar: 'النصف من شعبان - مولد الإمام المهدي' },
-        '9-1': { fa: 'آغاز ماه مبارک رمضان', en: 'Start of Ramadan', ar: 'بداية شهر رمضان' },
-        '9-21': { fa: 'شب قدر', en: 'Laylat al-Qadr', ar: 'ليلة القدر' },
-        '9-27': { fa: 'شب قدر', en: 'Laylat al-Qadr', ar: 'ليلة القدر' },
-        '10-1': { fa: 'عید فطر', en: 'Eid al-Fitr', ar: 'عيد الفطر' },
-        '12-9': { fa: 'روز عرفه', en: 'Day of Arafah', ar: 'يوم عرفة' },
-        '12-10': { fa: 'عید قربان', en: 'Eid al-Adha', ar: 'عيد الأضحى' },
-        '12-18': { fa: 'عید غدیر خم', en: 'Eid al-Ghadir', ar: 'عيد الغدير' }
-    };
 
     const WORLD_EVENTS_ML = {
         '1-1': { fa: { name: 'روز جهانی صلح', desc: 'آغاز سال نو میلادی' }, en: { name: 'World Peace Day', desc: 'New Year' }, ar: { name: 'يوم السلام العالمي', desc: 'رأس السنة' } },
@@ -1339,16 +1554,21 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     const DEFAULT_SITE = {
         title: { fa: 'Time in World', en: 'Time in World', ar: 'الوقت في العالم' },
         subtitle: {
-            fa: 'ساعت، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه',
-            en: 'Live clock, Gregorian, Hijri and Persian calendars, world events — all in one glance',
-            ar: 'الساعة والتاريخ الميلادي والهجري والشمسي والمناسبات العالمية — كل ذلك في لمحة'
+            fa: 'ساعت، تاریخ شمسی و میلادی و مناسبت‌های جهانی — همه در یک نگاه',
+            en: 'Live clock, Gregorian and Persian calendars, world events — all in one glance',
+            ar: 'الساعة والتاريخ الميلادي والشمسي والمناسبات العالمية — كل ذلك في لمحة'
         },
         badge: { fa: 'LIVE • WORLD CLOCK', en: 'LIVE • WORLD CLOCK', ar: 'مباشر • الساعة العالمية' },
         author: { fa: 'P.T', en: 'P.T', ar: 'P.T' },
         footerNote: { fa: 'به‌روزرسانی خودکار هر ثانیه', en: 'Auto-updates every second', ar: 'تحديث تلقائي كل ثانية' }
     };
 
-    const STORAGE_KEYS = { locations: 'tiw_locations', site: 'tiw_site', lang: 'tiw_lang' };
+    const STORAGE_KEYS = {
+        locations: 'tiw_locations',
+        site: 'tiw_site',
+        lang: 'tiw_lang',
+        personal: 'tiw_personal_events'
+    };
 
     function loadData(key, defaultValue) {
         try { const saved = localStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
@@ -1363,6 +1583,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     let LOCATIONS = loadData(STORAGE_KEYS.locations, DEFAULT_LOCATIONS);
     let SITE = loadData(STORAGE_KEYS.site, DEFAULT_SITE);
     let currentLang = loadData(STORAGE_KEYS.lang, 'fa');
+    let PERSONAL_EVENTS = loadData(STORAGE_KEYS.personal, []);
 
     function gregorianToJalali(gy, gm, gd) {
         const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -1380,22 +1601,16 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         return [jy, jm, jd];
     }
 
-    function gregorianToHijri(gy, gm, gd) {
-        const jd = Math.floor((1461 * (gy + 4800 + Math.floor((gm - 14) / 12))) / 4) +
-                   Math.floor((367 * (gm - 2 - 12 * Math.floor((gm - 14) / 12))) / 12) -
-                   Math.floor((3 * Math.floor((gy + 4900 + Math.floor((gm - 14) / 12)) / 100)) / 4) +
-                   gd - 32075;
-        const l = jd - 1948440 + 10632;
-        const n = Math.floor((l - 1) / 10631);
-        let l2 = l - 10631 * n + 354;
-        const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) +
-                  Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
-        l2 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
-             Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
-        const hm = Math.floor((24 * l2) / 709);
-        const hd = l2 - Math.floor((709 * hm) / 24);
-        const hy = 30 * n + j - 30;
-        return [hy, hm, hd];
+    // تابع کمکی: ساخت رشته تاریخ میلادی با ترتیب درست برای هر زبان
+    function formatGregorianDate(d, m, y, lang) {
+        const monthName = MONTHS[lang].gregorian[parseInt(m) - 1];
+        if (lang === 'en') {
+            // انگلیسی: Month Day, Year
+            return `${monthName} ${toLocaleNum(d, lang)}, ${toLocaleNum(y, lang)}`;
+        } else {
+            // فارسی و عربی: Day Month Year
+            return `${toLocaleNum(d, lang)} ${monthName} ${toLocaleNum(y, lang)}`;
+        }
     }
 
     function setLanguage(lang) {
@@ -1429,13 +1644,20 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         document.getElementById('shamsiLabelDate').textContent = t.shamsiLabelDate;
         document.getElementById('shamsiLabelWeekday').textContent = t.shamsiLabelWeekday;
         document.getElementById('shamsiLabelSeason').textContent = t.shamsiLabelSeason;
-        document.getElementById('hijriCardTitle').textContent = t.hijriCardTitle;
-        document.getElementById('hijriCardSub').textContent = t.hijriCardSub;
-        document.getElementById('hijriLabelDate').textContent = t.hijriLabelDate;
-        document.getElementById('hijriLabelMonth').textContent = t.hijriLabelMonth;
-        document.getElementById('hijriLabelEvent').textContent = t.hijriLabelEvent;
         document.getElementById('worldCardTitle').textContent = t.worldCardTitle;
         document.getElementById('worldCardSub').textContent = t.worldCardSub;
+
+        // بخش مناسبت‌های شخصی
+        document.getElementById('personalTitle').textContent = t.personalTitle;
+        document.getElementById('personalCardTitle').textContent = t.personalCardTitle;
+        document.getElementById('personalCardSub').textContent = t.personalCardSub;
+        document.getElementById('addPersonalText').textContent = t.addPersonalText;
+        document.getElementById('personalModalTitle').textContent = t.personalModalTitle;
+        document.getElementById('personalModalSub').textContent = t.personalModalSub;
+        document.getElementById('personalDateLabel').textContent = t.personalDateLabel;
+        document.getElementById('personalDescLabel').textContent = t.personalDescLabel;
+        document.getElementById('personalSaveBtn').textContent = t.personalSaveBtn;
+        document.getElementById('personalCancelBtn').textContent = t.personalCancelBtn;
 
         document.getElementById('footerMade').innerHTML = t.footerMade;
         document.getElementById('footerAuthor').textContent = t.footerAuthor;
@@ -1464,6 +1686,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         buildCards();
         updateClocks();
         updateEvents();
+        renderPersonalEvents();
         applyFilters();
     }
 
@@ -1517,10 +1740,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
                         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         ${t.shamsiShort}: —
                     </span>
-                    <span class="cal-badge hijri" id="hijri-${tzId}">
-                        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                        ${t.hijriShort}: —
-                    </span>
                 </div>
             `;
 
@@ -1541,7 +1760,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
             const timeEl = document.getElementById(`time-${tzId}`);
             const dateEl = document.getElementById(`date-${tzId}`);
             const shamsiEl = document.getElementById(`shamsi-${tzId}`);
-            const hijriEl = document.getElementById(`hijri-${tzId}`);
 
             if (!timeEl) return;
 
@@ -1559,19 +1777,13 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
 
                 timeEl.innerHTML = `<span class="main-time">${toLocaleNum(hh, lang)}:${toLocaleNum(mm, lang)}</span><span class="seconds">${toLocaleNum(ss, lang)}</span>`;
 
-                const monthName = MONTHS[lang].gregorian[parseInt(m) - 1];
-                dateEl.textContent = `${toLocaleNum(d, lang)} ${monthName} ${toLocaleNum(y, lang)}`;
+                // استفاده از تابع جدید برای نمایش تاریخ میلادی با ترتیب درست
+                dateEl.textContent = formatGregorianDate(d, m, y, lang);
 
                 const [jy, jm, jd] = gregorianToJalali(parseInt(y), parseInt(m), parseInt(d));
                 shamsiEl.innerHTML = `
                     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     ${t.shamsiShort}: ${toLocaleNum(jd, lang)} ${MONTHS[lang].jalali[jm - 1]}
-                `;
-
-                const [hy, hm, hd] = gregorianToHijri(parseInt(y), parseInt(m), parseInt(d));
-                hijriEl.innerHTML = `
-                    <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                    ${t.hijriShort}: ${toLocaleNum(hd, lang)} ${MONTHS[lang].hijri[hm - 1] || ''}
                 `;
             } catch (e) {}
         });
@@ -1594,14 +1806,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         document.getElementById('shamsiWeekday').textContent = WEEKDAYS[lang][now.getDay()];
         document.getElementById('shamsiSeason').textContent = SEASONS[lang][Math.floor((jm - 1) / 3)];
 
-        const [hy, hm, hd] = gregorianToHijri(y, m, d);
-        document.getElementById('hijriDate').textContent = `${toLocaleNum(hd, lang)} ${MONTHS[lang].hijri[hm - 1]} ${toLocaleNum(hy, lang)}`;
-        document.getElementById('hijriMonth').textContent = MONTHS[lang].hijri[hm - 1] || '—';
-
-        const hijriKey = `${hm}-${hd}`;
-        const hijriEv = HIJRI_EVENTS_ML[hijriKey];
-        document.getElementById('hijriEvent').textContent = hijriEv ? (hijriEv[lang] || hijriEv.fa) : t.noHijriEvent;
-
         const worldKey = `${m}-${d}`;
         const worldEv = WORLD_EVENTS_ML[worldKey];
         const container = document.getElementById('worldEvents');
@@ -1613,6 +1817,134 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         }
     }
 
+    // ============================================================
+    // مناسبت‌های شخصی
+    // ============================================================
+    function renderPersonalEvents() {
+        const container = document.getElementById('personalEventsList');
+        const lang = currentLang;
+        const t = TRANSLATIONS[lang];
+        container.innerHTML = '';
+
+        if (PERSONAL_EVENTS.length === 0) {
+            container.innerHTML = `
+                <div class="personal-empty">
+                    <div class="personal-empty-icon">📭</div>
+                    <div>${t.personalEmpty}</div>
+                </div>
+            `;
+            document.getElementById('personalCount').textContent = toLocaleNum(0, lang);
+            return;
+        }
+
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Tehran',
+            year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(now);
+        const get = (tp) => parts.find(p => p.type === tp)?.value || '';
+        const todayStr = `${get('year')}-${get('month')}-${get('day')}`;
+
+        const sorted = [...PERSONAL_EVENTS].sort((a, b) => a.date.localeCompare(b.date));
+
+        sorted.forEach(ev => {
+            const isToday = ev.date === todayStr;
+            const item = document.createElement('div');
+            item.className = 'personal-event-item' + (isToday ? ' today' : '');
+
+            const [ey, em, ed] = ev.date.split('-').map(Number);
+            const [pjy, pjm, pjd] = gregorianToJalali(ey, em, ed);
+            const displayDate = `${toLocaleNum(pjd, lang)} ${MONTHS[lang].jalali[pjm - 1]} ${toLocaleNum(pjy, lang)}`;
+
+            item.innerHTML = `
+                <div class="personal-event-date">
+                    📅 ${displayDate}
+                    ${isToday ? `<span class="today-tag">${t.personalToday}</span>` : ''}
+                </div>
+                <div class="personal-event-desc">${escapeHtml(ev.desc)}</div>
+                <button class="personal-event-delete" data-id="${ev.id}" title="${t.personalDelete}">🗑</button>
+            `;
+            container.appendChild(item);
+        });
+
+        document.getElementById('personalCount').textContent = toLocaleNum(sorted.length, lang);
+
+        container.querySelectorAll('.personal-event-delete').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm(TRANSLATIONS[currentLang].personalConfirmDelete)) return;
+                const id = btn.dataset.id;
+                PERSONAL_EVENTS = PERSONAL_EVENTS.filter(e => e.id !== id);
+                saveData(STORAGE_KEYS.personal, PERSONAL_EVENTS);
+                renderPersonalEvents();
+            });
+        });
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // مودال مناسبت شخصی
+    const personalModal = document.getElementById('personalModalOverlay');
+    const personalDateInput = document.getElementById('personalDateInput');
+    const personalDescInput = document.getElementById('personalDescInput');
+    const personalStatus = document.getElementById('personalStatus');
+
+    document.getElementById('addPersonalBtn').addEventListener('click', () => {
+        personalModal.classList.add('active');
+        personalDateInput.value = '';
+        personalDescInput.value = '';
+        personalStatus.className = 'personal-status';
+        personalStatus.textContent = '';
+        setTimeout(() => personalDateInput.focus(), 300);
+    });
+
+    document.getElementById('personalClose').addEventListener('click', () => {
+        personalModal.classList.remove('active');
+    });
+
+    document.getElementById('personalCancelBtn').addEventListener('click', () => {
+        personalModal.classList.remove('active');
+    });
+
+    personalModal.addEventListener('click', (e) => {
+        if (e.target === personalModal) personalModal.classList.remove('active');
+    });
+
+    document.getElementById('personalSaveBtn').addEventListener('click', () => {
+        const date = personalDateInput.value;
+        const desc = personalDescInput.value.trim();
+
+        if (!date || !desc) {
+            personalStatus.className = 'personal-status error';
+            personalStatus.textContent = TRANSLATIONS[currentLang].personalError;
+            return;
+        }
+
+        const newEvent = {
+            id: 'pe_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            date: date,
+            desc: desc
+        };
+
+        PERSONAL_EVENTS.push(newEvent);
+        saveData(STORAGE_KEYS.personal, PERSONAL_EVENTS);
+
+        personalStatus.className = 'personal-status success';
+        personalStatus.textContent = TRANSLATIONS[currentLang].personalSuccess;
+
+        renderPersonalEvents();
+
+        setTimeout(() => {
+            personalModal.classList.remove('active');
+        }, 1200);
+    });
+
+    // ============================================================
+    // جستجو و فیلتر
+    // ============================================================
     const searchInput = document.getElementById('searchInput');
     const filterChips = document.getElementById('filterChips');
     let activeFilter = 'all';
@@ -1667,6 +1999,9 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         applyFilters();
     });
 
+    // ============================================================
+    // پنل مدیریت
+    // ============================================================
     const ADMIN_PASSWORD = 'Parsa3361';
     const overlay = document.getElementById('adminOverlay');
     const passwordScreen = document.getElementById('passwordScreen');
@@ -1782,6 +2117,7 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
         Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
         LOCATIONS = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
         SITE = JSON.parse(JSON.stringify(DEFAULT_SITE));
+        PERSONAL_EVENTS = [];
         currentLang = 'fa';
         setLanguage(currentLang);
         loadEditorValues();
@@ -1805,10 +2141,10 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
     setInterval(updateEvents, 60000);
 
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) { updateClocks(); updateEvents(); }
+        if (!document.hidden) { updateClocks(); updateEvents(); renderPersonalEvents(); }
     });
 
 })();
 </script>
 </body>
-</html>
+      </html>
