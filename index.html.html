@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Time in World | ساعت و تاریخ زنده کشورهای جهان</title>
+<meta name="description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری، مناسبت‌های جهانی و مذهبی — همه در یک نگاه. Time in World - Live world clock.">
+<meta name="keywords" content="ساعت جهانی, ساعت زنده, وقت تهران, تاریخ شمسی, تقویم قمری, مناسبت‌ها, world clock, time in world, live clock, ساعت کشورها">
+<meta name="author" content="P.T">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="language" content="Persian">
+<meta name="theme-color" content="#0a1628">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time in World | ساعت و تاریخ زنده کشورهای جهان">
+<meta property="og:description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه.">
+<meta property="og:site_name" content="Time in World">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://timeinworld.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Time in World | ساعت و تاریخ زنده کشورهای جهان">
+<meta name="twitter:description" content="ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی.">
+<link rel="canonical" href="https://timeinworld.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕐</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Time in World",
+  "url": "https://timeinworld.github.io/",
+  "description": "ساعت زنده و دقیق کشورهای جهان، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "fa",
+  "author": { "@type": "Person", "name": "P.T" }
+}
+</script>
+
+<style>
+:root {
+    --navy-900: #0a1628;
+    --navy-800: #0f1f38;
+    --navy-700: #152a4a;
+    --navy-600: #1e3a5f;
+    --navy-500: #2a4a75;
+    --navy-400: #3d5f8a;
+    --navy-300: #5a7ba8;
+    --accent-cyan: #00d4ff;
+    --accent-gold: #ffb347;
+    --accent-rose: #ff6b9d;
+    --accent-mint: #4ecdc4;
+    --accent-violet: #a78bfa;
+    --accent-amber: #fbbf24;
+    --accent-emerald: #34d399;
+    --accent-coral: #ff7f50;
+    --bg: #f4f6fb;
+    --card-bg: #ffffff;
+    --text-primary: #0a1628;
+    --text-secondary: #4a5e7a;
+    --shadow-sm: 0 2px 8px rgba(10, 22, 40, 0.06);
+    --shadow-md: 0 8px 24px rgba(10, 22, 40, 0.10);
+    --shadow-lg: 0 20px 50px -10px rgba(10, 22, 40, 0.20);
+    --radius-lg: 1.75rem;
+    --radius-md: 1.25rem;
+    --radius-sm: 0.75rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', 'Vazirmatn', 'Tahoma', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+body[dir="ltr"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(0, 212, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 179, 71, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.06) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+    animation: bgShift 20s ease infinite;
+}
+
+@keyframes bgShift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(2%, -2%) rotate(3deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+.lang-switcher {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 100;
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 100px;
+    border: 1px solid rgba(10, 22, 40, 0.08);
+    box-shadow: var(--shadow-sm);
+}
+
+body[dir="rtl"] .lang-switcher { left: auto; right: 1.5rem; }
+
+.lang-btn {
+    padding: 0.4rem 0.9rem;
+    border: none;
+    background: transparent;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.lang-btn:hover { background: rgba(10, 22, 40, 0.06); color: var(--navy-800); }
+.lang-btn.active {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.2);
+}
+
+.header { text-align: center; margin-bottom: 2.5rem; padding-top: 2.5rem; }
+
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1.5rem;
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    border-radius: 100px;
+    color: #fff;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.5rem;
+}
+
+.logo-badge .pulse-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-mint);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7); }
+    70% { box-shadow: 0 0 0 12px rgba(78, 205, 196, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(78, 205, 196, 0); }
+}
+
+.header h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-500) 50%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+}
+
+.header .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(10, 22, 40, 0.06);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-box { flex: 1; min-width: 250px; max-width: 400px; position: relative; }
+
+.search-box input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.8rem;
+    border: 2px solid transparent;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+body[dir="ltr"] .search-box input { padding: 0.8rem 2.8rem 0.8rem 1rem; }
+
+.search-box input:focus {
+    border-color: var(--navy-500);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(42, 74, 117, 0.1);
+}
+
+.search-box svg {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px; height: 18px;
+    stroke: var(--text-secondary);
+    fill: none;
+    stroke-width: 2;
+}
+
+body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
+
+.filter-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.chip {
+    padding: 0.5rem 1.1rem;
+    border-radius: 100px;
+    border: 1.5px solid rgba(10, 22, 40, 0.1);
+    background: #fff;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.chip:hover { border-color: var(--navy-500); color: var(--navy-700); transform: translateY(-1px); }
+.chip.active {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.2);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.5rem 0 1.5rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy-800);
+}
+
+.section-title::before {
+    content: "";
+    width: 5px; height: 24px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--navy-600));
+}
+
+.section-title .count {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(10, 22, 40, 0.06);
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+}
+
+.clock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.clock-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(10, 22, 40, 0.06);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    animation: cardIn 0.5s ease backwards;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.clock-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(10, 22, 40, 0.1);
+}
+
+.clock-card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 5px;
+    background: var(--card-accent, linear-gradient(90deg, var(--navy-600), var(--accent-cyan)));
+}
+
+.clock-card::after {
+    content: "";
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--card-glow, rgba(0, 212, 255, 0.08));
+    filter: blur(40px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.clock-card:hover::after { opacity: 1; }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.location-info { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.city-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.country-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.flag-badge {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background: var(--card-glow, rgba(0, 212, 255, 0.1));
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.time-display {
+    font-size: 2.9rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    color: var(--navy-900);
+    direction: ltr;
+    text-align: right;
+    line-height: 1;
+    margin: 0.5rem 0 0.25rem;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+}
+
+body[dir="ltr"] .time-display { text-align: left; }
+
+.time-display .seconds {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--card-accent-color, var(--accent-cyan));
+    opacity: 0.9;
+}
+
+.date-display {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    direction: ltr;
+    text-align: right;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+body[dir="ltr"] .date-display { text-align: left; }
+
+.calendar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(10, 22, 40, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.cal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.35rem 0.7rem;
+    border-radius: 100px;
+    background: rgba(10, 22, 40, 0.04);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.cal-badge svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+.cal-badge.hijri { background: rgba(78, 205, 196, 0.1); color: #0d7a6f; }
+.cal-badge.shamsi { background: rgba(255, 179, 71, 0.12); color: #a86a00; }
+
+.events-section { margin-top: 3rem; }
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(10, 22, 40, 0.06);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.event-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.event-card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 5px;
+    background: var(--event-accent, linear-gradient(180deg, var(--accent-violet), var(--accent-rose)));
+}
+
+body[dir="ltr"] .event-card::before { right: auto; left: 0; }
+
+.event-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+}
+
+.event-icon {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--event-bg, rgba(167, 139, 250, 0.12));
+    flex-shrink: 0;
+}
+
+.event-title { font-size: 1.1rem; font-weight: 700; color: var(--navy-800); }
+.event-subtitle { font-size: 0.8rem; color: var(--text-secondary); }
+
+.event-list { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.event-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: rgba(10, 22, 40, 0.025);
+    transition: background 0.2s;
+    font-size: 0.88rem;
+    gap: 0.5rem;
+}
+
+.event-item:hover { background: rgba(10, 22, 40, 0.05); }
+
+.event-item .label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.event-item .value { font-weight: 700; color: var(--navy-800); }
+
+.footer {
+    margin-top: 4rem;
+    padding: 2rem 0 1rem;
+    text-align: center;
+    border-top: 1px solid rgba(10, 22, 40, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.footer strong { color: var(--navy-800); font-weight: 700; }
+
+.footer .heart {
+    color: var(--accent-rose);
+    display: inline-block;
+    animation: heartbeat 1.5s ease infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+}
+
+.empty-state svg {
+    width: 64px; height: 64px;
+    stroke: var(--text-secondary);
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.4;
+    margin-bottom: 1rem;
+}
+
+.admin-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.65);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.admin-overlay.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.admin-modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.admin-modal h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-modal .admin-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-close {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10, 22, 40, 0.06);
+    color: var(--navy-800);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.admin-close:hover {
+    background: rgba(255, 107, 157, 0.15);
+    color: var(--accent-rose);
+    transform: rotate(90deg);
+}
+
+.admin-field { margin-bottom: 1.2rem; }
+
+.admin-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy-800);
+    margin-bottom: 0.4rem;
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid rgba(10, 22, 40, 0.1);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--bg);
+    transition: all 0.2s;
+    outline: none;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus,
+.admin-field select:focus {
+    border-color: var(--navy-500);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(42, 74, 117, 0.08);
+}
+
+.admin-field textarea {
+    min-height: 180px;
+    resize: vertical;
+    direction: ltr;
+    text-align: left;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.admin-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.admin-btn-primary {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.25);
+}
+
+.admin-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10, 22, 40, 0.3); }
+.admin-btn-secondary { background: rgba(10, 22, 40, 0.06); color: var(--navy-800); }
+.admin-btn-secondary:hover { background: rgba(10, 22, 40, 0.12); }
+.admin-btn-danger { background: rgba(255, 107, 157, 0.15); color: #c71f5a; }
+.admin-btn-danger:hover { background: rgba(255, 107, 157, 0.25); }
+
+.admin-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(10, 22, 40, 0.08);
+}
+
+.admin-status {
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: none;
+}
+
+.admin-status.success {
+    display: block;
+    background: rgba(52, 211, 153, 0.15);
+    color: #0d7a5a;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.admin-status.error {
+    display: block;
+    background: rgba(255, 107, 157, 0.15);
+    color: #c71f5a;
+    border: 1px solid rgba(255, 107, 157, 0.3);
+}
+
+.password-screen { text-align: center; padding: 1rem 0; }
+
+.password-screen .lock-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: lockBounce 2s ease infinite;
+}
+
+@keyframes lockBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.password-screen input {
+    max-width: 300px;
+    margin: 0 auto 1rem;
+    display: block;
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 1.1rem;
+    padding: 0.9rem 1rem;
+}
+
+.admin-editor { display: none; }
+.admin-editor.active { display: block; }
+
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(10, 22, 40, 0.08);
+    padding-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.admin-tab {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+}
+
+.admin-tab:hover { background: rgba(10, 22, 40, 0.05); }
+.admin-tab.active { background: var(--navy-800); color: #fff; }
+.admin-tab-content { display: none; }
+.admin-tab-content.active { display: block; }
+
+.admin-info-box {
+    background: rgba(0, 212, 255, 0.06);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.admin-info-box strong { color: var(--navy-800); }
+
+@media (max-width: 768px) {
+    .container { padding: 1rem 0.85rem 3rem; }
+    .clock-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .time-display { font-size: 2.4rem; }
+    .city-name { font-size: 1.15rem; }
+    .controls-bar { padding: 0.85rem; }
+    .search-box { min-width: 100%; }
+    .events-grid { grid-template-columns: 1fr; }
+    .admin-modal { padding: 1.25rem; }
+    .lang-switcher { top: 0.75rem; padding: 0.25rem; }
+    body[dir="rtl"] .lang-switcher { right: 0.75rem; }
+    body[dir="ltr"] .lang-switcher { left: 0.75rem; }
+    .lang-btn { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
+    .header { padding-top: 3rem; }
+}
+
+@media (max-width: 480px) {
+    .clock-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 2rem; }
+    .time-display { font-size: 2.6rem; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--navy-500), var(--navy-700));
+    border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fa">🇮🇷 فارسی</button>
+        <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
+    </div>
+
+    <header class="header">
+        <div class="logo-badge">
+            <span class="pulse-dot"></span>
+            <span id="badgeText">LIVE • WORLD CLOCK</span>
+        </div>
+        <h1 id="siteTitle">Time in World</h1>
+        <p class="subtitle" id="siteSubtitle">ساعت، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه</p>
+    </header>
+
+    <div class="controls-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="جستجوی شهر یا کشور...">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+        <div class="filter-chips" id="filterChips">
+            <button class="chip active" data-filter="all" data-i18n="filterAll">همه</button>
+            <button class="chip" data-filter="asia" data-i18n="filterAsia">آسیا</button>
+            <button class="chip" data-filter="europe" data-i18n="filterEurope">اروپا</button>
+            <button class="chip" data-filter="americas" data-i18n="filterAmericas">آمریکا</button>
+            <button class="chip" data-filter="africa" data-i18n="filterAfrica">آفریقا</button>
+            <button class="chip" data-filter="oceania" data-i18n="filterOceania">اقیانوسیه</button>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span id="clocksTitle">ساعت‌های زنده</span>
+        <span class="count" id="clockCount">0</span>
+    </div>
+    <div class="clock-grid" id="clockGrid"></div>
+
+    <div class="events-section">
+        <div class="section-title">
+            <span id="eventsTitle">تاریخ و مناسبت‌های امروز</span>
+        </div>
+        <div class="events-grid">
+
+            <div class="event-card" style="--event-accent: linear-gradient(180deg, var(--accent-gold), var(--accent-coral)); --event-bg: rgba(255, 179, 71, 0.12);">
+                <div class="event-header">
+                    <div class="event-icon">🌱</div>
+                    <div>
+                        <div class="event-title" id="shamsiCardTitle">تقویم هجری شمسی</div>
+                        <div class="event-subtitle" id="shamsiCardSub">ایران و افغانستان</div>
+                    </div>
+                </div>
+                <div class="event-list">
+                    <div class="event-item">
+                        <span class="label" id="shamsiLabelDate">تاریخ امروز</span>
+                        <span class="value" id="shamsiDate">—</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="label" id="shamsiLabelWeekday">روز هفته</span>
+                        <span class="value" id="shamsiWeekday">—</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="label" id="shamsiLabelSeason">فصل</span>
+                        <span class="value" id="shamsiSeason">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card" style="--event-accent: linear-gradient(180deg, var(--accent-emerald), var(--accent-mint)); --event-bg: rgba(52, 211, 153, 0.12);">
+                <div class="event-header">
+                    <div class="event-icon">🌙</div>
+                    <div>
+                        <div class="event-title" id="hijriCardTitle">تقویم هجری قمری</div>
+                        <div class="event-subtitle" id="hijriCardSub">جهان اسلام</div>
+                    </div>
+                </div>
+                <div class="event-list">
+                    <div class="event-item">
+                        <span class="label" id="hijriLabelDate">تاریخ قمری</span>
+                        <span class="value" id="hijriDate">—</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="label" id="hijriLabelMonth">ماه قمری</span>
+                        <span class="value" id="hijriMonth">—</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="label" id="hijriLabelEvent">مناسبت مذهبی</span>
+                        <span class="value" id="hijriEvent">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card" style="--event-accent: linear-gradient(180deg, var(--accent-violet), var(--accent-rose)); --event-bg: rgba(167, 139, 250, 0.12);">
+                <div class="event-header">
+                    <div class="event-icon">🎉</div>
+                    <div>
+                        <div class="event-title" id="worldCardTitle">مناسبت‌های جهانی</div>
+                        <div class="event-subtitle" id="worldCardSub">رویدادهای بین‌المللی</div>
+                    </div>
+                </div>
+                <div class="event-list" id="worldEvents">
+                    <div class="event-item">
+                        <span class="label">...</span>
+                        <span class="value">—</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div style="display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: center;">
+            <span id="footerMade">ساخته شده با <span class="heart">♥</span> برای <strong>Time in World</strong></span>
+            <span style="width: 1px; height: 14px; background: rgba(10,22,40,0.15); display: inline-block;"></span>
+            <span style="font-size: 0.8rem; padding: 0.25rem 0.75rem; background: linear-gradient(135deg, var(--navy-800), var(--navy-600)); color: #fff; border-radius: 100px; letter-spacing: 1.5px; font-weight: 700;" id="footerAuthor">
+                سازنده: P.T
+            </span>
+        </div>
+        <div style="margin-top: 0.75rem; font-size: 0.75rem; opacity: 0.7;" id="footerNote">
+            به‌روزرسانی خودکار هر ثانیه
+        </div>
+    </footer>
+
+</div>
+
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-modal" id="adminModal">
+        <button class="admin-close" id="adminClose" title="بستن">✕</button>
+
+        <div class="password-screen" id="passwordScreen">
+            <h2 style="justify-content: center;">🔐 <span id="adminLoginTitle">پنل مدیریت</span></h2>
+            <div class="admin-subtitle" id="adminLoginSub">لطفاً رمز عبور را وارد کنید</div>
+            <div class="lock-icon">🔒</div>
+            <input type="password" id="adminPassword" placeholder="رمز عبور..." autocomplete="off">
+            <button class="admin-btn admin-btn-primary" id="loginBtn" style="width: 100%; justify-content: center;">ورود به پنل</button>
+            <div class="admin-status" id="loginStatus"></div>
+        </div>
+
+        <div class="admin-editor" id="adminEditor">
+            <h2>🛠️ <span id="adminEditorTitle">ویرایشگر سایت</span></h2>
+            <div class="admin-subtitle" id="adminEditorSub">محتوای سایت را به سادگی ویرایش کنید و روی دکمه ذخیره بزنید</div>
+
+            <div class="admin-info-box" id="adminInfoBox">
+                <strong>راهنما:</strong> تغییرات به‌صورت خودکار در مرورگر ذخیره می‌شود.
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="header" id="tabHeaderText">هدر سایت</button>
+                <button class="admin-tab" data-tab="locations" id="tabLocationsText">شهرها و ساعت‌ها</button>
+                <button class="admin-tab" data-tab="footer" id="tabFooterText">فوتر</button>
+            </div>
+
+            <div class="admin-tab-content active" id="tab-header">
+                <div class="admin-field">
+                    <label id="lblSiteTitle">تیتر اصلی سایت</label>
+                    <input type="text" id="editSiteTitle">
+                </div>
+                <div class="admin-field">
+                    <label id="lblSiteSubtitle">زیرتیتر سایت</label>
+                    <input type="text" id="editSiteSubtitle">
+                </div>
+                <div class="admin-field">
+                    <label id="lblSiteBadge">متن بج بالای تیتر</label>
+                    <input type="text" id="editSiteBadge">
+                </div>
+            </div>
+
+            <div class="admin-tab-content" id="tab-locations">
+                <div class="admin-info-box">
+                    <strong>نکته:</strong> هر شهر در یک خط با فرمت <strong>منطقه‌زمانی | قاره | پرچم | رنگ</strong>
+                </div>
+                <div class="admin-field">
+                    <label id="lblLocations">لیست شهرها</label>
+                    <textarea id="editLocations"></textarea>
+                </div>
+            </div>
+
+            <div class="admin-tab-content" id="tab-footer">
+                <div class="admin-field">
+                    <label id="lblAuthor">متن سازنده</label>
+                    <input type="text" id="editAuthor">
+                </div>
+                <div class="admin-field">
+                    <label id="lblFooterNote">متن پایین فوتر</label>
+                    <input type="text" id="editFooterNote">
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <button class="admin-btn admin-btn-primary" id="saveBtn">💾 <span id="saveBtnText">ذخیره تغییرات</span></button>
+                <button class="admin-btn admin-btn-secondary" id="resetBtn">↺ <span id="resetBtnText">بازگشت به پیش‌فرض</span></button>
+                <button class="admin-btn admin-btn-danger" id="logoutBtn">🚪 <span id="logoutBtnText">خروج از پنل</span></button>
+            </div>
+            <div class="admin-status" id="saveStatus"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    const TRANSLATIONS = {
+        fa: {
+            siteTitle: 'Time in World',
+            siteSubtitle: 'ساعت، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه',
+            badge: 'LIVE • WORLD CLOCK',
+            searchPlaceholder: 'جستجوی شهر یا کشور...',
+            filterAll: 'همه', filterAsia: 'آسیا', filterEurope: 'اروپا',
+            filterAmericas: 'آمریکا', filterAfrica: 'آفریقا', filterOceania: 'اقیانوسیه',
+            clocksTitle: 'ساعت‌های زنده',
+            eventsTitle: 'تاریخ و مناسبت‌های امروز',
+            shamsiCardTitle: 'تقویم هجری شمسی', shamsiCardSub: 'ایران و افغانستان',
+            shamsiLabelDate: 'تاریخ امروز', shamsiLabelWeekday: 'روز هفته', shamsiLabelSeason: 'فصل',
+            hijriCardTitle: 'تقویم هجری قمری', hijriCardSub: 'جهان اسلام',
+            hijriLabelDate: 'تاریخ قمری', hijriLabelMonth: 'ماه قمری', hijriLabelEvent: 'مناسبت مذهبی',
+            worldCardTitle: 'مناسبت‌های جهانی', worldCardSub: 'رویدادهای بین‌المللی',
+            footerMade: 'ساخته شده با ♥ برای <strong>Time in World</strong>',
+            footerAuthor: 'سازنده: P.T',
+            footerNote: 'به‌روزرسانی خودکار هر ثانیه',
+            shamsiShort: 'شمسی', hijriShort: 'قمری',
+            noResult: 'نتیجه‌ای برای جستجوی شما یافت نشد',
+            noWorldEvent: 'مناسبت بین‌المللی ثبت نشده',
+            noHijriEvent: 'مناسبت خاصی ثبت نشده',
+            worldEvent: 'مناسبت جهانی',
+            adminLoginTitle: 'پنل مدیریت', adminLoginSub: 'لطفاً رمز عبور را وارد کنید',
+            loginBtnText: 'ورود به پنل',
+            adminEditorTitle: 'ویرایشگر سایت',
+            adminEditorSub: 'محتوای سایت را به سادگی ویرایش کنید',
+            adminInfoBox: '<strong>راهنما:</strong> تغییرات در مرورگر ذخیره می‌شود.',
+            tabHeaderText: 'هدر سایت', tabLocationsText: 'شهرها و ساعت‌ها', tabFooterText: 'فوتر',
+            lblSiteTitle: 'تیتر اصلی سایت', lblSiteSubtitle: 'زیرتیتر سایت', lblSiteBadge: 'متن بج',
+            lblLocations: 'لیست شهرها', lblAuthor: 'متن سازنده', lblFooterNote: 'متن پایین فوتر',
+            saveBtnText: 'ذخیره تغییرات', resetBtnText: 'بازگشت به پیش‌فرض', logoutBtnText: 'خروج از پنل',
+            passwordPlaceholder: 'رمز عبور...',
+            wrongPassword: '❌ رمز عبور اشتباه است',
+            saveSuccess: '✅ تغییرات با موفقیت ذخیره شد',
+            saveError: '❌ خطا در ذخیره: ',
+            resetConfirm: 'آیا مطمئن هستید؟ همه تغییرات حذف و به حالت اولیه بازمی‌گردد.',
+            resetSuccess: '↺ همه تغییرات به حالت اولیه بازگشت'
+        },
+        en: {
+            siteTitle: 'Time in World',
+            siteSubtitle: 'Live clock, Gregorian, Hijri and Persian calendars, world events — all in one glance',
+            badge: 'LIVE • WORLD CLOCK',
+            searchPlaceholder: 'Search city or country...',
+            filterAll: 'All', filterAsia: 'Asia', filterEurope: 'Europe',
+            filterAmericas: 'Americas', filterAfrica: 'Africa', filterOceania: 'Oceania',
+            clocksTitle: 'Live Clocks',
+            eventsTitle: "Today's Dates & Events",
+            shamsiCardTitle: 'Persian Calendar', shamsiCardSub: 'Iran and Afghanistan',
+            shamsiLabelDate: "Today's Date", shamsiLabelWeekday: 'Weekday', shamsiLabelSeason: 'Season',
+            hijriCardTitle: 'Hijri Calendar', hijriCardSub: 'Islamic World',
+            hijriLabelDate: 'Hijri Date', hijriLabelMonth: 'Hijri Month', hijriLabelEvent: 'Religious Event',
+            worldCardTitle: 'World Events', worldCardSub: 'International Events',
+            footerMade: 'Made with ♥ for <strong>Time in World</strong>',
+            footerAuthor: 'By: P.T',
+            footerNote: 'Auto-updates every second',
+            shamsiShort: 'Persian', hijriShort: 'Hijri',
+            noResult: 'No results found for your search',
+            noWorldEvent: 'No international event today',
+            noHijriEvent: 'No event recorded',
+            worldEvent: 'World Event',
+            adminLoginTitle: 'Admin Panel', adminLoginSub: 'Please enter the password',
+            loginBtnText: 'Login',
+            adminEditorTitle: 'Site Editor',
+            adminEditorSub: 'Edit site content easily',
+            adminInfoBox: '<strong>Note:</strong> Changes saved in browser.',
+            tabHeaderText: 'Header', tabLocationsText: 'Cities & Clocks', tabFooterText: 'Footer',
+            lblSiteTitle: 'Main Title', lblSiteSubtitle: 'Subtitle', lblSiteBadge: 'Badge Text',
+            lblLocations: 'Cities List', lblAuthor: 'Author', lblFooterNote: 'Footer Note',
+            saveBtnText: 'Save Changes', resetBtnText: 'Reset to Default', logoutBtnText: 'Logout',
+            passwordPlaceholder: 'Password...',
+            wrongPassword: '❌ Wrong password',
+            saveSuccess: '✅ Changes saved successfully',
+            saveError: '❌ Save error: ',
+            resetConfirm: 'Are you sure? All changes will be reset.',
+            resetSuccess: '↺ All changes reset to default'
+        },
+        ar: {
+            siteTitle: 'الوقت في العالم',
+            siteSubtitle: 'الساعة والتاريخ الميلادي والهجري والشمسي والمناسبات العالمية — كل ذلك في لمحة',
+            badge: 'مباشر • الساعة العالمية',
+            searchPlaceholder: 'ابحث عن مدينة أو دولة...',
+            filterAll: 'الكل', filterAsia: 'آسيا', filterEurope: 'أوروبا',
+            filterAmericas: 'الأمريكتان', filterAfrica: 'أفريقيا', filterOceania: 'أوقيانوسيا',
+            clocksTitle: 'الساعات المباشرة',
+            eventsTitle: 'تاريخ ومناسبات اليوم',
+            shamsiCardTitle: 'التقويم الشمسي', shamsiCardSub: 'إيران وأفغانستان',
+            shamsiLabelDate: 'تاريخ اليوم', shamsiLabelWeekday: 'اليوم', shamsiLabelSeason: 'الفصل',
+            hijriCardTitle: 'التقويم الهجري', hijriCardSub: 'العالم الإسلامي',
+            hijriLabelDate: 'التاريخ الهجري', hijriLabelMonth: 'الشهر الهجري', hijriLabelEvent: 'المناسبة الدينية',
+            worldCardTitle: 'المناسبات العالمية', worldCardSub: 'الأحداث الدولية',
+            footerMade: 'صُنع بـ ♥ لـ <strong>Time in World</strong>',
+            footerAuthor: 'المطور: P.T',
+            footerNote: 'تحديث تلقائي كل ثانية',
+            shamsiShort: 'شمسي', hijriShort: 'هجري',
+            noResult: 'لا توجد نتائج لبحثك',
+            noWorldEvent: 'لا توجد مناسبة دولية اليوم',
+            noHijriEvent: 'لا توجد مناسبة مسجلة',
+            worldEvent: 'مناسبة عالمية',
+            adminLoginTitle: 'لوحة الإدارة', adminLoginSub: 'الرجاء إدخال كلمة المرور',
+            loginBtnText: 'دخول',
+            adminEditorTitle: 'محرر الموقع',
+            adminEditorSub: 'عدّل محتوى الموقع بسهولة',
+            adminInfoBox: '<strong>ملاحظة:</strong> تُحفظ التغييرات في المتصفح.',
+            tabHeaderText: 'الترويسة', tabLocationsText: 'المدن والساعات', tabFooterText: 'التذييل',
+            lblSiteTitle: 'العنوان الرئيسي', lblSiteSubtitle: 'العنوان الفرعي', lblSiteBadge: 'نص الشارة',
+            lblLocations: 'قائمة المدن', lblAuthor: 'المطور', lblFooterNote: 'ملاحظة التذييل',
+            saveBtnText: 'حفظ التغييرات', resetBtnText: 'استعادة الافتراضي', logoutBtnText: 'خروج',
+            passwordPlaceholder: 'كلمة المرور...',
+            wrongPassword: '❌ كلمة مرور خاطئة',
+            saveSuccess: '✅ تم حفظ التغييرات بنجاح',
+            saveError: '❌ خطأ في الحفظ: ',
+            resetConfirm: 'هل أنت متأكد؟ سيتم حذف جميع التغييرات.',
+            resetSuccess: '↺ تمت استعادة الإعدادات الافتراضية'
+        }
+    };
+
+    const CITY_NAMES = {
+        'Asia/Tehran': { fa: 'تهران', en: 'Tehran', ar: 'طهران', country: { fa: 'ایران', en: 'Iran', ar: 'إيران' } },
+        'Asia/Tokyo': { fa: 'توکیو', en: 'Tokyo', ar: 'طوكيو', country: { fa: 'ژاپن', en: 'Japan', ar: 'اليابان' } },
+        'Asia/Dubai': { fa: 'دبی', en: 'Dubai', ar: 'دبي', country: { fa: 'امارات', en: 'UAE', ar: 'الإمارات' } },
+        'Asia/Kolkata': { fa: 'دهلی نو', en: 'New Delhi', ar: 'نيودلهي', country: { fa: 'هند', en: 'India', ar: 'الهند' } },
+        'Asia/Seoul': { fa: 'سئول', en: 'Seoul', ar: 'سيول', country: { fa: 'کره جنوبی', en: 'South Korea', ar: 'كوريا الجنوبية' } },
+        'Asia/Riyadh': { fa: 'ریاض', en: 'Riyadh', ar: 'الرياض', country: { fa: 'عربستان', en: 'Saudi Arabia', ar: 'السعودية' } },
+        'Europe/Istanbul': { fa: 'استانبول', en: 'Istanbul', ar: 'إسطنبول', country: { fa: 'ترکیه', en: 'Turkey', ar: 'تركيا' } },
+        'Asia/Baghdad': { fa: 'بغداد', en: 'Baghdad', ar: 'بغداد', country: { fa: 'عراق', en: 'Iraq', ar: 'العراق' } },
+        'Asia/Kabul': { fa: 'کابل', en: 'Kabul', ar: 'كابول', country: { fa: 'افغانستان', en: 'Afghanistan', ar: 'أفغانستان' } },
+        'Asia/Bangkok': { fa: 'بانکوک', en: 'Bangkok', ar: 'بانكوك', country: { fa: 'تایلند', en: 'Thailand', ar: 'تايلاند' } },
+        'Asia/Singapore': { fa: 'سنگاپور', en: 'Singapore', ar: 'سنغافورة', country: { fa: 'سنگاپور', en: 'Singapore', ar: 'سنغافورة' } },
+        'Asia/Shanghai': { fa: 'پکن', en: 'Beijing', ar: 'بكين', country: { fa: 'چین', en: 'China', ar: 'الصين' } },
+        'Europe/Moscow': { fa: 'مسکو', en: 'Moscow', ar: 'موسكو', country: { fa: 'روسیه', en: 'Russia', ar: 'روسيا' } },
+        'Asia/Jakarta': { fa: 'جاکارتا', en: 'Jakarta', ar: 'جاكرتا', country: { fa: 'اندونزی', en: 'Indonesia', ar: 'إندونيسيا' } },
+        'Europe/London': { fa: 'لندن', en: 'London', ar: 'لندن', country: { fa: 'بریتانیا', en: 'UK', ar: 'بريطانيا' } },
+        'Europe/Paris': { fa: 'پاریس', en: 'Paris', ar: 'باريس', country: { fa: 'فرانسه', en: 'France', ar: 'فرنسا' } },
+        'Europe/Berlin': { fa: 'برلین', en: 'Berlin', ar: 'برلين', country: { fa: 'آلمان', en: 'Germany', ar: 'ألمانيا' } },
+        'Europe/Rome': { fa: 'رم', en: 'Rome', ar: 'روما', country: { fa: 'ایتالیا', en: 'Italy', ar: 'إيطاليا' } },
+        'Europe/Madrid': { fa: 'مادرید', en: 'Madrid', ar: 'مدريد', country: { fa: 'اسپانیا', en: 'Spain', ar: 'إسبانيا' } },
+        'Europe/Amsterdam': { fa: 'آمستردام', en: 'Amsterdam', ar: 'أمستردام', country: { fa: 'هلند', en: 'Netherlands', ar: 'هولندا' } },
+        'Europe/Stockholm': { fa: 'استکهلم', en: 'Stockholm', ar: 'ستوكهولم', country: { fa: 'سوئد', en: 'Sweden', ar: 'السويد' } },
+        'Europe/Athens': { fa: 'آتن', en: 'Athens', ar: 'أثينا', country: { fa: 'یونان', en: 'Greece', ar: 'اليونان' } },
+        'Europe/Kyiv': { fa: 'کی‌یف', en: 'Kyiv', ar: 'كييف', country: { fa: 'اوکراین', en: 'Ukraine', ar: 'أوكرانيا' } },
+        'America/New_York': { fa: 'نیویورک', en: 'New York', ar: 'نيويورك', country: { fa: 'آمریکا', en: 'USA', ar: 'أمريكا' } },
+        'America/Los_Angeles': { fa: 'لس‌آنجلس', en: 'Los Angeles', ar: 'لوس أنجلوس', country: { fa: 'آمریکا', en: 'USA', ar: 'أمريكا' } },
+        'America/Chicago': { fa: 'شیکاگو', en: 'Chicago', ar: 'شيكاغو', country: { fa: 'آمریکا', en: 'USA', ar: 'أمريكا' } },
+        'America/Toronto': { fa: 'تورنتو', en: 'Toronto', ar: 'تورونتو', country: { fa: 'کانادا', en: 'Canada', ar: 'كندا' } },
+        'America/Vancouver': { fa: 'ونکوور', en: 'Vancouver', ar: 'فانكوفر', country: { fa: 'کانادا', en: 'Canada', ar: 'كندا' } },
+        'America/Mexico_City': { fa: 'مکزیکوسیتی', en: 'Mexico City', ar: 'مكسيكو سيتي', country: { fa: 'مکزیک', en: 'Mexico', ar: 'المكسيك' } },
+        'America/Sao_Paulo': { fa: 'سائوپائولو', en: 'São Paulo', ar: 'ساو باولو', country: { fa: 'برزیل', en: 'Brazil', ar: 'البرازيل' } },
+        'America/Argentina/Buenos_Aires': { fa: 'بوئنوس آیرس', en: 'Buenos Aires', ar: 'بوينس آيرس', country: { fa: 'آرژانتین', en: 'Argentina', ar: 'الأرجنتين' } },
+        'Africa/Cairo': { fa: 'قاهره', en: 'Cairo', ar: 'القاهرة', country: { fa: 'مصر', en: 'Egypt', ar: 'مصر' } },
+        'Africa/Johannesburg': { fa: 'ژوهانسبورگ', en: 'Johannesburg', ar: 'جوهانسبرغ', country: { fa: 'آفریقای جنوبی', en: 'South Africa', ar: 'جنوب أفريقيا' } },
+        'Africa/Nairobi': { fa: 'نایروبی', en: 'Nairobi', ar: 'نيروبي', country: { fa: 'کنیا', en: 'Kenya', ar: 'كينيا' } },
+        'Africa/Lagos': { fa: 'لاگوس', en: 'Lagos', ar: 'لاغوس', country: { fa: 'نیجریه', en: 'Nigeria', ar: 'نيجيريا' } },
+        'Africa/Casablanca': { fa: 'کازابلانکا', en: 'Casablanca', ar: 'الدار البيضاء', country: { fa: 'مراکش', en: 'Morocco', ar: 'المغرب' } },
+        'Australia/Sydney': { fa: 'سیدنی', en: 'Sydney', ar: 'سيدني', country: { fa: 'استرالیا', en: 'Australia', ar: 'أستراليا' } },
+        'Australia/Melbourne': { fa: 'ملبورن', en: 'Melbourne', ar: 'ملبورن', country: { fa: 'استرالیا', en: 'Australia', ar: 'أستراليا' } },
+        'Pacific/Auckland': { fa: 'اوکلند', en: 'Auckland', ar: 'أوكلاند', country: { fa: 'نیوزیلند', en: 'New Zealand', ar: 'نيوزيلندا' } }
+    };
+
+    const MONTHS = {
+        fa: {
+            jalali: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            hijri: ['محرم', 'صفر', 'ربیع‌الاول', 'ربیع‌الثانی', 'جمادی‌الاول', 'جمادی‌الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذی‌القعده', 'ذی‌الحجه'],
+            gregorian: ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر']
+        },
+        en: {
+            jalali: ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'],
+            hijri: ['Muharram', 'Safar', 'Rabi I', 'Rabi II', 'Jumada I', 'Jumada II', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul-Qadah', 'Dhul-Hijjah'],
+            gregorian: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+        },
+        ar: {
+            jalali: ['فarvardin', 'أرديبهشت', 'خرداد', 'تير', 'مرداد', 'شهريور', 'مهر', 'آبان', 'آذر', 'دي', 'بهمن', 'إسفند'],
+            hijri: ['محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
+            gregorian: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+        }
+    };
+
+    const WEEKDAYS = {
+        fa: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'],
+        en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+    };
+
+    const SEASONS = {
+        fa: ['بهار', 'تابستان', 'پاییز', 'زمستان'],
+        en: ['Spring', 'Summer', 'Autumn', 'Winter'],
+        ar: ['الربيع', 'الصيف', 'الخريف', 'الشتاء']
+    };
+
+    const DIGITS = {
+        fa: ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'],
+        en: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+        ar: ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
+    };
+
+    function toLocaleNum(num, lang) {
+        return String(num).split('').map(c => {
+            if (c >= '0' && c <= '9') return DIGITS[lang][parseInt(c)];
+            return c;
+        }).join('');
+    }
+
+    const HIJRI_EVENTS_ML = {
+        '1-1': { fa: 'محرم - آغاز سال قمری', en: 'Muharram - Islamic New Year', ar: 'محرم - بداية السنة الهجرية' },
+        '1-9': { fa: 'تاسوعای حسینی', en: 'Tasua of Husayn', ar: 'تاسوعاء الحسين' },
+        '1-10': { fa: 'عاشورای حسینی', en: 'Ashura of Husayn', ar: 'عاشوراء الحسين' },
+        '2-20': { fa: 'اربعین', en: 'Arbaeen', ar: 'الأربعين' },
+        '3-12': { fa: 'میلاد پیامبر (اهل سنت)', en: 'Prophet Birthday (Sunni)', ar: 'مولد النبي (سني)' },
+        '3-17': { fa: 'میلاد پیامبر (شیعه)', en: 'Prophet Birthday (Shia)', ar: 'مولد النبي (شيعي)' },
+        '7-27': { fa: 'شب معراج', en: 'Isra and Miraj', ar: 'الإسراء والمعراج' },
+        '8-15': { fa: 'نیمه شعبان - میلاد امام زمان', en: 'Mid-Shaban - Imam Mahdi Birthday', ar: 'النصف من شعبان - مولد الإمام المهدي' },
+        '9-1': { fa: 'آغاز ماه مبارک رمضان', en: 'Start of Ramadan', ar: 'بداية شهر رمضان' },
+        '9-21': { fa: 'شب قدر', en: 'Laylat al-Qadr', ar: 'ليلة القدر' },
+        '9-27': { fa: 'شب قدر', en: 'Laylat al-Qadr', ar: 'ليلة القدر' },
+        '10-1': { fa: 'عید فطر', en: 'Eid al-Fitr', ar: 'عيد الفطر' },
+        '12-9': { fa: 'روز عرفه', en: 'Day of Arafah', ar: 'يوم عرفة' },
+        '12-10': { fa: 'عید قربان', en: 'Eid al-Adha', ar: 'عيد الأضحى' },
+        '12-18': { fa: 'عید غدیر خم', en: 'Eid al-Ghadir', ar: 'عيد الغدير' }
+    };
+
+    const WORLD_EVENTS_ML = {
+        '1-1': { fa: { name: 'روز جهانی صلح', desc: 'آغاز سال نو میلادی' }, en: { name: 'World Peace Day', desc: 'New Year' }, ar: { name: 'يوم السلام العالمي', desc: 'رأس السنة' } },
+        '2-14': { fa: { name: 'روز ولنتاین', desc: 'روز عشق' }, en: { name: "Valentine's Day", desc: 'Day of Love' }, ar: { name: 'عيد الحب', desc: 'يوم الحب' } },
+        '3-8': { fa: { name: 'روز جهانی زن', desc: 'حقوق زنان' }, en: { name: "Women's Day", desc: "Women's Rights" }, ar: { name: 'يوم المرأة العالمي', desc: 'حقوق المرأة' } },
+        '3-21': { fa: { name: 'نوروز', desc: 'آغاز سال نو ایرانی' }, en: { name: 'Nowruz', desc: 'Persian New Year' }, ar: { name: 'نوروز', desc: 'رأس السنة الفارسية' } },
+        '4-22': { fa: { name: 'روز زمین', desc: 'حفاظت از محیط زیست' }, en: { name: 'Earth Day', desc: 'Environment Protection' }, ar: { name: 'يوم الأرض', desc: 'حماية البيئة' } },
+        '5-1': { fa: { name: 'روز جهانی کارگر', desc: 'حقوق کارگران' }, en: { name: "Workers' Day", desc: "Workers' Rights" }, ar: { name: 'يوم العمال', desc: 'حقوق العمال' } },
+        '6-5': { fa: { name: 'روز جهانی محیط زیست', desc: 'طبیعت' }, en: { name: 'World Environment Day', desc: 'Nature' }, ar: { name: 'يوم البيئة العالمي', desc: 'الطبيعة' } },
+        '9-21': { fa: { name: 'روز جهانی صلح', desc: 'صلح جهانی' }, en: { name: 'World Peace Day', desc: 'Global Peace' }, ar: { name: 'يوم السلام العالمي', desc: 'السلام العالمي' } },
+        '10-1': { fa: { name: 'روز جهانی سالمندان', desc: 'احترام به سالمندان' }, en: { name: 'Elderly Day', desc: 'Respect for Elderly' }, ar: { name: 'يوم المسنين', desc: 'احترام المسنين' } },
+        '10-24': { fa: { name: 'روز سازمان ملل', desc: 'تأسیس سازمان ملل' }, en: { name: 'UN Day', desc: 'United Nations Day' }, ar: { name: 'يوم الأمم المتحدة', desc: 'تأسيس الأمم المتحدة' } },
+        '11-20': { fa: { name: 'روز جهانی کودک', desc: 'حقوق کودکان' }, en: { name: "Children's Day", desc: "Children's Rights" }, ar: { name: 'يوم الطفل العالمي', desc: 'حقوق الطفل' } },
+        '12-25': { fa: { name: 'کریسمس', desc: 'جشن میلاد مسیح' }, en: { name: 'Christmas', desc: 'Birth of Jesus' }, ar: { name: 'عيد الميلاد', desc: 'ميلاد المسيح' } },
+        '12-31': { fa: { name: 'شب سال نو', desc: 'آخرین روز سال' }, en: { name: "New Year's Eve", desc: 'Last Day of Year' }, ar: { name: 'ليلة رأس السنة', desc: 'آخر يوم في السنة' } }
+    };
+
+    const DEFAULT_LOCATIONS = [
+        { tz: 'Asia/Tehran', continent: 'asia', flag: '🇮🇷', accent: '#00d4ff' },
+        { tz: 'Asia/Tokyo', continent: 'asia', flag: '🇯🇵', accent: '#ff6b9d' },
+        { tz: 'Asia/Dubai', continent: 'asia', flag: '🇦🇪', accent: '#ffb347' },
+        { tz: 'Asia/Kolkata', continent: 'asia', flag: '🇮🇳', accent: '#fbbf24' },
+        { tz: 'Asia/Seoul', continent: 'asia', flag: '🇰🇷', accent: '#a78bfa' },
+        { tz: 'Asia/Riyadh', continent: 'asia', flag: '🇸🇦', accent: '#34d399' },
+        { tz: 'Europe/Istanbul', continent: 'asia', flag: '🇹🇷', accent: '#ff7f50' },
+        { tz: 'Asia/Baghdad', continent: 'asia', flag: '🇮🇶', accent: '#4ecdc4' },
+        { tz: 'Asia/Kabul', continent: 'asia', flag: '🇦🇫', accent: '#fbbf24' },
+        { tz: 'Asia/Bangkok', continent: 'asia', flag: '🇹🇭', accent: '#ff6b9d' },
+        { tz: 'Asia/Singapore', continent: 'asia', flag: '🇸🇬', accent: '#00d4ff' },
+        { tz: 'Asia/Shanghai', continent: 'asia', flag: '🇨🇳', accent: '#ff7f50' },
+        { tz: 'Europe/Moscow', continent: 'europe', flag: '🇷🇺', accent: '#a78bfa' },
+        { tz: 'Asia/Jakarta', continent: 'asia', flag: '🇮🇩', accent: '#34d399' },
+        { tz: 'Europe/London', continent: 'europe', flag: '🇬🇧', accent: '#5a7ba8' },
+        { tz: 'Europe/Paris', continent: 'europe', flag: '🇫🇷', accent: '#ff6b9d' },
+        { tz: 'Europe/Berlin', continent: 'europe', flag: '🇩🇪', accent: '#fbbf24' },
+        { tz: 'Europe/Rome', continent: 'europe', flag: '🇮🇹', accent: '#34d399' },
+        { tz: 'Europe/Madrid', continent: 'europe', flag: '🇪🇸', accent: '#ff7f50' },
+        { tz: 'Europe/Amsterdam', continent: 'europe', flag: '🇳🇱', accent: '#00d4ff' },
+        { tz: 'Europe/Stockholm', continent: 'europe', flag: '🇸🇪', accent: '#4ecdc4' },
+        { tz: 'Europe/Athens', continent: 'europe', flag: '🇬🇷', accent: '#a78bfa' },
+        { tz: 'Europe/Kyiv', continent: 'europe', flag: '🇺🇦', accent: '#fbbf24' },
+        { tz: 'America/New_York', continent: 'americas', flag: '🇺🇸', accent: '#00d4ff' },
+        { tz: 'America/Los_Angeles', continent: 'americas', flag: '🇺🇸', accent: '#ffb347' },
+        { tz: 'America/Chicago', continent: 'americas', flag: '🇺🇸', accent: '#ff6b9d' },
+        { tz: 'America/Toronto', continent: 'americas', flag: '🇨🇦', accent: '#34d399' },
+        { tz: 'America/Vancouver', continent: 'americas', flag: '🇨🇦', accent: '#4ecdc4' },
+        { tz: 'America/Mexico_City', continent: 'americas', flag: '🇲🇽', accent: '#ff7f50' },
+        { tz: 'America/Sao_Paulo', continent: 'americas', flag: '🇧🇷', accent: '#fbbf24' },
+        { tz: 'America/Argentina/Buenos_Aires', continent: 'americas', flag: '🇦🇷', accent: '#a78bfa' },
+        { tz: 'Africa/Cairo', continent: 'africa', flag: '🇪🇬', accent: '#ffb347' },
+        { tz: 'Africa/Johannesburg', continent: 'africa', flag: '🇿🇦', accent: '#34d399' },
+        { tz: 'Africa/Nairobi', continent: 'africa', flag: '🇰🇪', accent: '#ff6b9d' },
+        { tz: 'Africa/Lagos', continent: 'africa', flag: '🇳🇬', accent: '#00d4ff' },
+        { tz: 'Africa/Casablanca', continent: 'africa', flag: '🇲🇦', accent: '#ff7f50' },
+        { tz: 'Australia/Sydney', continent: 'oceania', flag: '🇦🇺', accent: '#a78bfa' },
+        { tz: 'Australia/Melbourne', continent: 'oceania', flag: '🇦🇺', accent: '#4ecdc4' },
+        { tz: 'Pacific/Auckland', continent: 'oceania', flag: '🇳🇿', accent: '#fbbf24' }
+    ];
+
+    const DEFAULT_SITE = {
+        title: { fa: 'Time in World', en: 'Time in World', ar: 'الوقت في العالم' },
+        subtitle: {
+            fa: 'ساعت، تاریخ شمسی و میلادی، تقویم قمری و مناسبت‌های جهانی — همه در یک نگاه',
+            en: 'Live clock, Gregorian, Hijri and Persian calendars, world events — all in one glance',
+            ar: 'الساعة والتاريخ الميلادي والهجري والشمسي والمناسبات العالمية — كل ذلك في لمحة'
+        },
+        badge: { fa: 'LIVE • WORLD CLOCK', en: 'LIVE • WORLD CLOCK', ar: 'مباشر • الساعة العالمية' },
+        author: { fa: 'P.T', en: 'P.T', ar: 'P.T' },
+        footerNote: { fa: 'به‌روزرسانی خودکار هر ثانیه', en: 'Auto-updates every second', ar: 'تحديث تلقائي كل ثانية' }
+    };
+
+    const STORAGE_KEYS = { locations: 'tiw_locations', site: 'tiw_site', lang: 'tiw_lang' };
+
+    function loadData(key, defaultValue) {
+        try { const saved = localStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
+        return defaultValue;
+    }
+
+    function saveData(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (e) { return false; }
+    }
+
+    let LOCATIONS = loadData(STORAGE_KEYS.locations, DEFAULT_LOCATIONS);
+    let SITE = loadData(STORAGE_KEYS.site, DEFAULT_SITE);
+    let currentLang = loadData(STORAGE_KEYS.lang, 'fa');
+
+    function gregorianToJalali(gy, gm, gd) {
+        const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        let jy = (gy <= 1600) ? 0 : 979;
+        gy -= (gy <= 1600) ? 621 : 1600;
+        const gy2 = (gm > 2) ? (gy + 1) : gy;
+        let days = (365 * gy) + parseInt((gy2 + 3) / 4) - parseInt((gy2 + 99) / 100) + parseInt((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+        jy += 33 * parseInt(days / 12053);
+        days %= 12053;
+        jy += 4 * parseInt(days / 1461);
+        days %= 1461;
+        if (days > 365) { jy += parseInt((days - 1) / 365); days = (days - 1) % 365; }
+        const jm = (days < 186) ? 1 + parseInt(days / 31) : 7 + parseInt((days - 186) / 30);
+        const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+        return [jy, jm, jd];
+    }
+
+    function gregorianToHijri(gy, gm, gd) {
+        const jd = Math.floor((1461 * (gy + 4800 + Math.floor((gm - 14) / 12))) / 4) +
+                   Math.floor((367 * (gm - 2 - 12 * Math.floor((gm - 14) / 12))) / 12) -
+                   Math.floor((3 * Math.floor((gy + 4900 + Math.floor((gm - 14) / 12)) / 100)) / 4) +
+                   gd - 32075;
+        const l = jd - 1948440 + 10632;
+        const n = Math.floor((l - 1) / 10631);
+        let l2 = l - 10631 * n + 354;
+        const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) +
+                  Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
+        l2 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
+             Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+        const hm = Math.floor((24 * l2) / 709);
+        const hd = l2 - Math.floor((709 * hm) / 24);
+        const hy = 30 * n + j - 30;
+        return [hy, hm, hd];
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        saveData(STORAGE_KEYS.lang, lang);
+
+        const t = TRANSLATIONS[lang];
+        const dir = (lang === 'en') ? 'ltr' : 'rtl';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dir;
+        document.body.dir = dir;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        document.getElementById('siteTitle').textContent = SITE.title[lang] || SITE.title.fa;
+        document.getElementById('siteSubtitle').textContent = SITE.subtitle[lang] || SITE.subtitle.fa;
+        document.getElementById('badgeText').textContent = SITE.badge[lang] || SITE.badge.fa;
+
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.dataset.i18n;
+            if (t[key]) el.textContent = t[key];
+        });
+
+        document.getElementById('clocksTitle').textContent = t.clocksTitle;
+        document.getElementById('eventsTitle').textContent = t.eventsTitle;
+        document.getElementById('shamsiCardTitle').textContent = t.shamsiCardTitle;
+        document.getElementById('shamsiCardSub').textContent = t.shamsiCardSub;
+        document.getElementById('shamsiLabelDate').textContent = t.shamsiLabelDate;
+        document.getElementById('shamsiLabelWeekday').textContent = t.shamsiLabelWeekday;
+        document.getElementById('shamsiLabelSeason').textContent = t.shamsiLabelSeason;
+        document.getElementById('hijriCardTitle').textContent = t.hijriCardTitle;
+        document.getElementById('hijriCardSub').textContent = t.hijriCardSub;
+        document.getElementById('hijriLabelDate').textContent = t.hijriLabelDate;
+        document.getElementById('hijriLabelMonth').textContent = t.hijriLabelMonth;
+        document.getElementById('hijriLabelEvent').textContent = t.hijriLabelEvent;
+        document.getElementById('worldCardTitle').textContent = t.worldCardTitle;
+        document.getElementById('worldCardSub').textContent = t.worldCardSub;
+
+        document.getElementById('footerMade').innerHTML = t.footerMade;
+        document.getElementById('footerAuthor').textContent = t.footerAuthor;
+        document.getElementById('footerNote').textContent = t.footerNote;
+
+        document.getElementById('adminLoginTitle').textContent = t.adminLoginTitle;
+        document.getElementById('adminLoginSub').textContent = t.adminLoginSub;
+        document.getElementById('adminPassword').placeholder = t.passwordPlaceholder;
+        document.getElementById('loginBtn').textContent = t.loginBtnText;
+        document.getElementById('adminEditorTitle').textContent = t.adminEditorTitle;
+        document.getElementById('adminEditorSub').textContent = t.adminEditorSub;
+        document.getElementById('adminInfoBox').innerHTML = t.adminInfoBox;
+        document.getElementById('tabHeaderText').textContent = t.tabHeaderText;
+        document.getElementById('tabLocationsText').textContent = t.tabLocationsText;
+        document.getElementById('tabFooterText').textContent = t.tabFooterText;
+        document.getElementById('lblSiteTitle').textContent = t.lblSiteTitle;
+        document.getElementById('lblSiteSubtitle').textContent = t.lblSiteSubtitle;
+        document.getElementById('lblSiteBadge').textContent = t.lblSiteBadge;
+        document.getElementById('lblLocations').textContent = t.lblLocations;
+        document.getElementById('lblAuthor').textContent = t.lblAuthor;
+        document.getElementById('lblFooterNote').textContent = t.lblFooterNote;
+        document.getElementById('saveBtnText').textContent = t.saveBtnText;
+        document.getElementById('resetBtnText').textContent = t.resetBtnText;
+        document.getElementById('logoutBtnText').textContent = t.logoutBtnText;
+
+        buildCards();
+        updateClocks();
+        updateEvents();
+        applyFilters();
+    }
+
+    const grid = document.getElementById('clockGrid');
+    const clockCountEl = document.getElementById('clockCount');
+    let allCards = [];
+
+    function hexToRgba(hex, alpha) {
+        if (!hex || !hex.startsWith('#')) return `rgba(0,212,255,${alpha})`;
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function buildCards() {
+        grid.innerHTML = '';
+        allCards = [];
+        const t = TRANSLATIONS[currentLang];
+
+        LOCATIONS.forEach((loc, idx) => {
+            const card = document.createElement('div');
+            card.className = 'clock-card';
+            card.dataset.continent = loc.continent;
+            card.dataset.tz = loc.tz;
+            card.dataset.search = (loc.tz + ' ' + (CITY_NAMES[loc.tz]?.fa || '') + ' ' + (CITY_NAMES[loc.tz]?.en || '') + ' ' + (CITY_NAMES[loc.tz]?.ar || '')).toLowerCase();
+            card.style.setProperty('--card-accent', `linear-gradient(90deg, ${loc.accent}, ${loc.accent}cc)`);
+            card.style.setProperty('--card-glow', hexToRgba(loc.accent, 0.12));
+            card.style.setProperty('--card-accent-color', loc.accent);
+            card.style.animationDelay = `${Math.min(idx * 0.04, 0.6)}s`;
+
+            const tzId = loc.tz.replace(/\//g, '-');
+            const names = CITY_NAMES[loc.tz];
+            const cityDisplay = names ? (names[currentLang] || names.fa) : loc.tz;
+            const countryDisplay = names ? (names.country[currentLang] || names.country.fa) : '';
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="location-info">
+                        <div class="city-name">${cityDisplay}</div>
+                        <div class="country-name">${countryDisplay}</div>
+                    </div>
+                    <div class="flag-badge">${loc.flag}</div>
+                </div>
+                <div class="time-display" id="time-${tzId}">
+                    <span class="main-time">--:--</span><span class="seconds">--</span>
+                </div>
+                <div class="date-display" id="date-${tzId}">—</div>
+                <div class="calendar-row">
+                    <span class="cal-badge shamsi" id="shamsi-${tzId}">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        ${t.shamsiShort}: —
+                    </span>
+                    <span class="cal-badge hijri" id="hijri-${tzId}">
+                        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        ${t.hijriShort}: —
+                    </span>
+                </div>
+            `;
+
+            grid.appendChild(card);
+            allCards.push(card);
+        });
+
+        clockCountEl.textContent = toLocaleNum(LOCATIONS.length, currentLang);
+    }
+
+    function updateClocks() {
+        const now = new Date();
+        const t = TRANSLATIONS[currentLang];
+        const lang = currentLang;
+
+        LOCATIONS.forEach(loc => {
+            const tzId = loc.tz.replace(/\//g, '-');
+            const timeEl = document.getElementById(`time-${tzId}`);
+            const dateEl = document.getElementById(`date-${tzId}`);
+            const shamsiEl = document.getElementById(`shamsi-${tzId}`);
+            const hijriEl = document.getElementById(`hijri-${tzId}`);
+
+            if (!timeEl) return;
+
+            try {
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: loc.tz,
+                    hour: '2-digit', minute: '2-digit', second: '2-digit',
+                    hour12: false,
+                    year: 'numeric', month: '2-digit', day: '2-digit'
+                }).formatToParts(now);
+
+                const get = (type) => parts.find(p => p.type === type)?.value || '';
+                const hh = get('hour'), mm = get('minute'), ss = get('second');
+                const d = get('day'), m = get('month'), y = get('year');
+
+                timeEl.innerHTML = `<span class="main-time">${toLocaleNum(hh, lang)}:${toLocaleNum(mm, lang)}</span><span class="seconds">${toLocaleNum(ss, lang)}</span>`;
+
+                const monthName = MONTHS[lang].gregorian[parseInt(m) - 1];
+                dateEl.textContent = `${toLocaleNum(d, lang)} ${monthName} ${toLocaleNum(y, lang)}`;
+
+                const [jy, jm, jd] = gregorianToJalali(parseInt(y), parseInt(m), parseInt(d));
+                shamsiEl.innerHTML = `
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    ${t.shamsiShort}: ${toLocaleNum(jd, lang)} ${MONTHS[lang].jalali[jm - 1]}
+                `;
+
+                const [hy, hm, hd] = gregorianToHijri(parseInt(y), parseInt(m), parseInt(d));
+                hijriEl.innerHTML = `
+                    <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    ${t.hijriShort}: ${toLocaleNum(hd, lang)} ${MONTHS[lang].hijri[hm - 1] || ''}
+                `;
+            } catch (e) {}
+        });
+    }
+
+    function updateEvents() {
+        const now = new Date();
+        const lang = currentLang;
+        const t = TRANSLATIONS[lang];
+
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Tehran',
+            year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(now);
+        const get = (t) => parts.find(p => p.type === t)?.value || '';
+        const y = parseInt(get('year')), m = parseInt(get('month')), d = parseInt(get('day'));
+
+        const [jy, jm, jd] = gregorianToJalali(y, m, d);
+        document.getElementById('shamsiDate').textContent = `${toLocaleNum(jd, lang)} ${MONTHS[lang].jalali[jm - 1]} ${toLocaleNum(jy, lang)}`;
+        document.getElementById('shamsiWeekday').textContent = WEEKDAYS[lang][now.getDay()];
+        document.getElementById('shamsiSeason').textContent = SEASONS[lang][Math.floor((jm - 1) / 3)];
+
+        const [hy, hm, hd] = gregorianToHijri(y, m, d);
+        document.getElementById('hijriDate').textContent = `${toLocaleNum(hd, lang)} ${MONTHS[lang].hijri[hm - 1]} ${toLocaleNum(hy, lang)}`;
+        document.getElementById('hijriMonth').textContent = MONTHS[lang].hijri[hm - 1] || '—';
+
+        const hijriKey = `${hm}-${hd}`;
+        const hijriEv = HIJRI_EVENTS_ML[hijriKey];
+        document.getElementById('hijriEvent').textContent = hijriEv ? (hijriEv[lang] || hijriEv.fa) : t.noHijriEvent;
+
+        const worldKey = `${m}-${d}`;
+        const worldEv = WORLD_EVENTS_ML[worldKey];
+        const container = document.getElementById('worldEvents');
+        if (!worldEv) {
+            container.innerHTML = `<div class="event-item"><span class="label">${t.worldCardTitle}</span><span class="value">${t.noWorldEvent}</span></div>`;
+        } else {
+            const ev = worldEv[lang] || worldEv.fa;
+            container.innerHTML = `<div class="event-item"><span class="label">🎯 ${ev.name}</span><span class="value">${ev.desc || t.worldEvent}</span></div>`;
+        }
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const filterChips = document.getElementById('filterChips');
+    let activeFilter = 'all';
+
+    function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+
+        if (searchInput.value === 'TimeZoneParsa') {
+            openAdminPanel();
+            searchInput.value = '';
+            return;
+        }
+
+        allCards.forEach(card => {
+            const matchSearch = !q || card.dataset.search.includes(q);
+            const matchFilter = activeFilter === 'all' || card.dataset.continent === activeFilter;
+            if (matchSearch && matchFilter) {
+                card.style.display = '';
+                visible++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        let emptyEl = grid.querySelector('.empty-state');
+        if (visible === 0 && allCards.length > 0) {
+            if (!emptyEl) {
+                emptyEl = document.createElement('div');
+                emptyEl.className = 'empty-state';
+                emptyEl.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p>${TRANSLATIONS[currentLang].noResult}</p>`;
+                grid.appendChild(emptyEl);
+            } else {
+                emptyEl.querySelector('p').textContent = TRANSLATIONS[currentLang].noResult;
+            }
+            emptyEl.style.display = '';
+        } else if (emptyEl) {
+            emptyEl.style.display = 'none';
+        }
+
+        clockCountEl.textContent = toLocaleNum(visible, currentLang);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    filterChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        filterChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+    });
+
+    const ADMIN_PASSWORD = 'Parsa3361';
+    const overlay = document.getElementById('adminOverlay');
+    const passwordScreen = document.getElementById('passwordScreen');
+    const adminEditor = document.getElementById('adminEditor');
+    const adminPasswordInput = document.getElementById('adminPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginStatus = document.getElementById('loginStatus');
+    const adminClose = document.getElementById('adminClose');
+
+    function openAdminPanel() {
+        overlay.classList.add('active');
+        passwordScreen.style.display = '';
+        adminEditor.classList.remove('active');
+        adminPasswordInput.value = '';
+        loginStatus.className = 'admin-status';
+        loginStatus.textContent = '';
+        setTimeout(() => adminPasswordInput.focus(), 300);
+    }
+
+    function closeAdminPanel() { overlay.classList.remove('active'); }
+
+    function tryLogin() {
+        if (adminPasswordInput.value === ADMIN_PASSWORD) {
+            passwordScreen.style.display = 'none';
+            adminEditor.classList.add('active');
+            loadEditorValues();
+        } else {
+            loginStatus.className = 'admin-status error';
+            loginStatus.textContent = TRANSLATIONS[currentLang].wrongPassword;
+            adminPasswordInput.value = '';
+            adminPasswordInput.focus();
+        }
+    }
+
+    loginBtn.addEventListener('click', tryLogin);
+    adminPasswordInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') tryLogin(); });
+    adminClose.addEventListener('click', closeAdminPanel);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeAdminPanel(); });
+
+    function loadEditorValues() {
+        document.getElementById('editSiteTitle').value = SITE.title[currentLang] || SITE.title.fa;
+        document.getElementById('editSiteSubtitle').value = SITE.subtitle[currentLang] || SITE.subtitle.fa;
+        document.getElementById('editSiteBadge').value = SITE.badge[currentLang] || SITE.badge.fa;
+        document.getElementById('editAuthor').value = SITE.author[currentLang] || SITE.author.fa;
+        document.getElementById('editFooterNote').value = SITE.footerNote[currentLang] || SITE.footerNote.fa;
+        document.getElementById('editLocations').value = LOCATIONS.map(l =>
+            `${l.tz} | ${l.continent} | ${l.flag} | ${l.accent}`
+        ).join('\n');
+    }
+
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    const saveBtn = document.getElementById('saveBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const saveStatus = document.getElementById('saveStatus');
+
+    function showStatus(msg, type) {
+        saveStatus.className = 'admin-status ' + type;
+        saveStatus.textContent = msg;
+        setTimeout(() => { saveStatus.className = 'admin-status'; }, 4000);
+    }
+
+    saveBtn.addEventListener('click', () => {
+        try {
+            const newTitle = document.getElementById('editSiteTitle').value.trim();
+            const newSub = document.getElementById('editSiteSubtitle').value.trim();
+            const newBadge = document.getElementById('editSiteBadge').value.trim();
+            const newAuthor = document.getElementById('editAuthor').value.trim();
+            const newFooter = document.getElementById('editFooterNote').value.trim();
+
+            if (newTitle) SITE.title[currentLang] = newTitle;
+            if (newSub) SITE.subtitle[currentLang] = newSub;
+            if (newBadge) SITE.badge[currentLang] = newBadge;
+            if (newAuthor) SITE.author[currentLang] = newAuthor;
+            if (newFooter) SITE.footerNote[currentLang] = newFooter;
+            saveData(STORAGE_KEYS.site, SITE);
+
+            const locLines = document.getElementById('editLocations').value.split('\n').filter(l => l.trim());
+            const newLocations = [];
+            locLines.forEach(line => {
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 3) {
+                    newLocations.push({
+                        tz: parts[0],
+                        continent: parts[1] || 'asia',
+                        flag: parts[2] || '🌍',
+                        accent: parts[3] || '#00d4ff'
+                    });
+                }
+            });
+            if (newLocations.length > 0) {
+                saveData(STORAGE_KEYS.locations, newLocations);
+                LOCATIONS = newLocations;
+            }
+
+            setLanguage(currentLang);
+            showStatus(TRANSLATIONS[currentLang].saveSuccess, 'success');
+        } catch (e) {
+            showStatus(TRANSLATIONS[currentLang].saveError + e.message, 'error');
+        }
+    });
+
+    resetBtn.addEventListener('click', () => {
+        if (!confirm(TRANSLATIONS[currentLang].resetConfirm)) return;
+        Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+        LOCATIONS = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+        SITE = JSON.parse(JSON.stringify(DEFAULT_SITE));
+        currentLang = 'fa';
+        setLanguage(currentLang);
+        loadEditorValues();
+        showStatus(TRANSLATIONS[currentLang].resetSuccess, 'success');
+    });
+
+    logoutBtn.addEventListener('click', () => {
+        closeAdminPanel();
+        passwordScreen.style.display = '';
+        adminEditor.classList.remove('active');
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setLanguage(btn.dataset.lang);
+        });
+    });
+
+    setLanguage(currentLang);
+    setInterval(updateClocks, 1000);
+    setInterval(updateEvents, 60000);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { updateClocks(); updateEvents(); }
+    });
+
+})();
+</script>
+</body>
+</html>
