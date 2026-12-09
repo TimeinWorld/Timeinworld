@@ -64,10 +64,11 @@
     --radius-lg: 1.75rem;
     --radius-md: 1.25rem;
     --radius-sm: 0.75rem;
+    --base-font-size: 16px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; font-size: var(--base-font-size); }
 
 body {
     font-family: 'Segoe UI', 'Vazirmatn', 'Tahoma', sans-serif;
@@ -77,6 +78,7 @@ body {
     position: relative;
     overflow-x: hidden;
     line-height: 1.6;
+    transition: font-size 0.25s ease;
 }
 
 body[dir="ltr"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -112,6 +114,381 @@ body::before {
     z-index: 1;
 }
 
+/* ==================== منوی سه‌نقطه ==================== */
+.kebab-wrapper {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 200;
+}
+
+body[dir="ltr"] .kebab-wrapper { right: auto; left: 1.5rem; }
+
+.kebab-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--navy-800);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 2px;
+    line-height: 1;
+    padding-bottom: 6px;
+}
+
+.kebab-btn:hover {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    transform: rotate(90deg);
+    box-shadow: var(--shadow-lg);
+}
+
+.kebab-btn.open {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.kebab-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    min-width: 320px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    box-shadow: 0 25px 60px rgba(10, 22, 40, 0.25);
+    border: 1px solid rgba(10, 22, 40, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top right;
+}
+
+body[dir="ltr"] .kebab-menu { right: auto; left: 0; transform-origin: top left; }
+
+.kebab-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.menu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(10, 22, 40, 0.06);
+}
+
+.menu-row:last-child { border-bottom: none; }
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-link:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(167, 139, 250, 0.1));
+    transform: translateX(-2px);
+}
+
+body[dir="ltr"] .menu-link:hover { transform: translateX(2px); }
+
+.menu-link .menu-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.menu-link .menu-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+    .kebab-menu { min-width: 280px; }
+    .menu-link { font-size: 0.75rem; padding: 0.6rem 0.5rem; }
+}
+
+/* ==================== مودال‌های صفحه‌ای ==================== */
+.page-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.page-modal-overlay.active { display: flex; }
+
+.page-modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-modal-close {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10, 22, 40, 0.06);
+    color: var(--navy-800);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: inherit;
+    z-index: 10;
+}
+
+body[dir="ltr"] .page-modal-close { left: auto; right: 1rem; }
+
+.page-modal-close:hover {
+    background: rgba(255, 107, 157, 0.15);
+    color: var(--accent-rose);
+    transform: rotate(90deg);
+}
+
+.page-modal h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.page-modal .page-modal-sub {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ==================== شمارش معکوس نوروز ==================== */
+.nowruz-modal {
+    background: linear-gradient(135deg, #fff9f0 0%, #ffe8d6 50%, #fff0f6 100%);
+    text-align: center;
+}
+
+.nowruz-title {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #d97706, #f59e0b, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.nowruz-sub {
+    color: #92400e;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.nowruz-flower {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    animation: flowerSpin 8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes flowerSpin {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.cd-box {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 1rem 0.5rem;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.15);
+    border: 2px solid rgba(255, 179, 71, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cd-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #d97706;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    direction: ltr;
+}
+
+.cd-lbl {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nowruz-info {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    color: #78350f;
+    line-height: 1.7;
+    border: 1px solid rgba(255, 179, 71, 0.3);
+}
+
+.nowruz-info strong {
+    color: #d97706;
+}
+
+.nowruz-year-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #fff;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+}
+
+@media (max-width: 480px) {
+    .countdown { grid-template-columns: repeat(2, 1fr); }
+    .cd-num { font-size: 1.6rem; }
+    .nowruz-title { font-size: 1.5rem; }
+}
+
+/* ==================== صفحه اندازه فونت ==================== */
+.font-page-modal {
+    background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+}
+
+.font-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.font-btn {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 2px solid rgba(10, 22, 40, 0.1);
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.font-btn:hover {
+    border-color: var(--navy-500);
+    color: var(--navy-800);
+    transform: translateY(-2px);
+}
+
+.font-btn.active {
+    background: linear-gradient(135deg, var(--navy-800), var(--navy-600));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(10, 22, 40, 0.25);
+}
+
+.font-preview {
+    padding: 1.25rem;
+    background: rgba(10, 22, 40, 0.03);
+    border-radius: var(--radius-md);
+    border: 1px dashed rgba(10, 22, 40, 0.15);
+    margin-top: 1rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+.font-preview-title {
+    font-weight: 700;
+    color: var(--navy-800);
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.font-status {
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: none;
+}
+
+.font-status.success {
+    display: block;
+    background: rgba(52, 211, 153, 0.15);
+    color: #0d7a5a;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+/* ==================== بقیه استایل‌های قبلی ==================== */
 .lang-switcher {
     position: absolute;
     top: 1.5rem;
@@ -127,7 +504,7 @@ body::before {
     box-shadow: var(--shadow-sm);
 }
 
-body[dir="rtl"] .lang-switcher { left: auto; right: 1.5rem; }
+body[dir="rtl"] .lang-switcher { left: 1.5rem; right: auto; }
 
 .lang-btn {
     padding: 0.4rem 0.9rem;
@@ -152,7 +529,7 @@ body[dir="rtl"] .lang-switcher { left: auto; right: 1.5rem; }
     box-shadow: 0 4px 12px rgba(10, 22, 40, 0.2);
 }
 
-.header { text-align: center; margin-bottom: 2.5rem; padding-top: 2.5rem; }
+.header { text-align: center; margin-bottom: 2.5rem; padding-top: 4rem; }
 
 .logo-badge {
     display: inline-flex;
@@ -526,7 +903,6 @@ body[dir="ltr"] .event-card::before { right: auto; left: 0; }
 
 .event-item .value { font-weight: 700; color: var(--navy-800); }
 
-/* ========== بخش مناسبت‌های شخصی ========== */
 .personal-section { margin-top: 3rem; }
 
 .personal-card {
@@ -693,7 +1069,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     opacity: 0.5;
 }
 
-/* مودال افزودن مناسبت شخصی */
 .personal-modal-overlay {
     position: fixed;
     inset: 0;
@@ -858,7 +1233,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     border: 1px solid rgba(255, 107, 157, 0.3);
 }
 
-/* فوتر */
 .footer {
     margin-top: 4rem;
     padding: 2rem 0 1rem;
@@ -897,7 +1271,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     margin-bottom: 1rem;
 }
 
-/* استایل‌های پنل مدیریت */
 .admin-overlay {
     position: fixed;
     inset: 0;
@@ -1000,12 +1373,16 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     .events-grid { grid-template-columns: 1fr; }
     .admin-modal { padding: 1.25rem; }
     .lang-switcher { top: 0.75rem; padding: 0.25rem; }
-    body[dir="rtl"] .lang-switcher { right: 0.75rem; }
+    body[dir="rtl"] .lang-switcher { left: 0.75rem; }
     body[dir="ltr"] .lang-switcher { left: 0.75rem; }
     .lang-btn { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
-    .header { padding-top: 3rem; }
+    .header { padding-top: 4.5rem; }
     .personal-header { flex-direction: column; align-items: stretch; }
     .add-personal-btn { justify-content: center; }
+    .kebab-wrapper { top: 0.75rem; right: 0.75rem; }
+    body[dir="ltr"] .kebab-wrapper { right: auto; left: 0.75rem; }
+    .kebab-btn { width: 42px; height: 42px; font-size: 1.3rem; }
+    .page-modal { padding: 1.5rem 1.25rem; }
 }
 
 @media (max-width: 480px) {
@@ -1015,6 +1392,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     .personal-event-item { flex-direction: column; align-items: stretch; }
     .personal-event-date { justify-content: space-between; }
     .personal-event-delete { align-self: flex-end; }
+    .font-buttons { grid-template-columns: 1fr; }
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -1024,6 +1402,43 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
 </head>
 <body>
 <div class="container">
+
+    <!-- دکمه سه‌نقطه -->
+    <div class="kebab-wrapper">
+        <button class="kebab-btn" id="kebabBtn" aria-label="منو">⋮</button>
+        <div class="kebab-menu" id="kebabMenu">
+            <div class="menu-row">
+                <a class="menu-link" data-action="home">
+                    <span class="menu-icon">🏠</span>
+                    <span class="menu-text" data-i18n="menuHome">خانه</span>
+                </a>
+                <a class="menu-link" data-action="nowruz">
+                    <span class="menu-icon">⏳</span>
+                    <span class="menu-text" data-i18n="menuNowruz">شمارش معکوس نوروز</span>
+                </a>
+            </div>
+            <div class="menu-row">
+                <a class="menu-link" data-action="shamsi">
+                    <span class="menu-icon">📅</span>
+                    <span class="menu-text" data-i18n="menuShamsi">تاریخ شمسی</span>
+                </a>
+                <a class="menu-link" data-action="events">
+                    <span class="menu-icon">🎉</span>
+                    <span class="menu-text" data-i18n="menuEvents">مناسبت‌ها</span>
+                </a>
+            </div>
+            <div class="menu-row">
+                <a class="menu-link" data-action="font">
+                    <span class="menu-icon">🔤</span>
+                    <span class="menu-text" data-i18n="menuFont">اندازه فونت</span>
+                </a>
+                <a class="menu-link" data-action="personal">
+                    <span class="menu-icon">📌</span>
+                    <span class="menu-text" data-i18n="menuPersonal">مناسبت شخصی</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <div class="lang-switcher" id="langSwitcher">
         <button class="lang-btn active" data-lang="fa">🇮🇷 فارسی</button>
@@ -1064,7 +1479,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     </div>
     <div class="clock-grid" id="clockGrid"></div>
 
-    <div class="events-section">
+    <div class="events-section" id="eventsSection">
         <div class="section-title">
             <span id="eventsTitle">تاریخ و مناسبت‌های امروز</span>
         </div>
@@ -1113,8 +1528,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         </div>
     </div>
 
-    <!-- ========== بخش مناسبت‌های شخصی ========== -->
-    <div class="personal-section">
+    <div class="personal-section" id="personalSection">
         <div class="section-title">
             <span id="personalTitle">مناسبت‌های شخصی</span>
             <span class="count" id="personalCount">0</span>
@@ -1152,7 +1566,52 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
 
 </div>
 
-<!-- ========== مودال افزودن مناسبت شخصی ========== -->
+<!-- ========== مودال شمارش معکوس نوروز ========== -->
+<div class="page-modal-overlay" id="nowruzModal">
+    <div class="page-modal nowruz-modal">
+        <button class="page-modal-close" data-close="nowruz">✕</button>
+        <div class="nowruz-flower">🌸</div>
+        <div class="nowruz-title" id="nowruzTitle">شمارش معکوس نوروز</div>
+        <div class="nowruz-sub" id="nowruzSub">تا لحظه تحویل سال نو</div>
+        <div class="nowruz-year-badge" id="nowruzYearBadge">نوروز ۱۴۰۴</div>
+
+        <div class="countdown" id="nowruzCountdown">
+            <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl" id="cdDaysLbl">روز</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl" id="cdHoursLbl">ساعت</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdMinutes">--</span><span class="cd-lbl" id="cdMinutesLbl">دقیقه</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdSeconds">--</span><span class="cd-lbl" id="cdSecondsLbl">ثانیه</span></div>
+        </div>
+
+        <div class="nowruz-info" id="nowruzInfo">
+            در حال محاسبه...
+        </div>
+    </div>
+</div>
+
+<!-- ========== مودال اندازه فونت ========== -->
+<div class="page-modal-overlay" id="fontModal">
+    <div class="page-modal font-page-modal">
+        <button class="page-modal-close" data-close="font">✕</button>
+        <h2>🔤 <span id="fontTitle">اندازه فونت</span></h2>
+        <div class="page-modal-sub" id="fontSub">اندازه متن سایت را تنظیم کنید — این تنظیم ذخیره می‌شود</div>
+
+        <div class="font-buttons" id="fontButtons">
+            <button class="font-btn" data-size="14">A− کوچک</button>
+            <button class="font-btn active" data-size="16">A پیش‌فرض</button>
+            <button class="font-btn" data-size="18">A+ بزرگ</button>
+            <button class="font-btn" data-size="20">A++ خیلی بزرگ</button>
+        </div>
+
+        <div class="font-preview" id="fontPreview">
+            <div class="font-preview-title">پیش‌نمایش</div>
+            <p>این یک متن نمونه است تا اندازه فونت را ببینید. ساعت‌های زنده، تاریخ شمسی، مناسبت‌ها و همه‌چیز به این اندازه نمایش داده می‌شود.</p>
+        </div>
+
+        <div class="font-status" id="fontStatus"></div>
+    </div>
+</div>
+
+<!-- ========== مودال مناسبت شخصی ========== -->
 <div class="personal-modal-overlay" id="personalModalOverlay">
     <div class="personal-modal">
         <button class="personal-close" id="personalClose">✕</button>
@@ -1291,6 +1750,31 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             noResult: 'نتیجه‌ای برای جستجوی شما یافت نشد',
             noWorldEvent: 'مناسبت بین‌المللی ثبت نشده',
             worldEvent: 'مناسبت جهانی',
+            // منوی سه‌نقطه
+            menuHome: 'خانه',
+            menuNowruz: 'شمارش معکوس نوروز',
+            menuShamsi: 'تاریخ شمسی',
+            menuEvents: 'مناسبت‌ها',
+            menuFont: 'اندازه فونت',
+            menuPersonal: 'مناسبت شخصی',
+            // نوروز
+            nowruzTitle: 'شمارش معکوس نوروز',
+            nowruzSub: 'تا لحظه تحویل سال نو',
+            cdDays: 'روز', cdHours: 'ساعت', cdMinutes: 'دقیقه', cdSeconds: 'ثانیه',
+            nowruzPassed: '🎉 عید نوروز مبارک! سال نو آغاز شد 🎉',
+            nowruzTarget: 'نوروز {year} — {date}',
+            nowruzNote: 'لحظه تحویل سال: {time} (به وقت تهران)',
+            // فونت
+            fontTitle: 'اندازه فونت',
+            fontSub: 'اندازه متن سایت را تنظیم کنید — این تنظیم ذخیره می‌شود',
+            fontSmall: 'A− کوچک',
+            fontDefault: 'A پیش‌فرض',
+            fontLarge: 'A+ بزرگ',
+            fontXLarge: 'A++ خیلی بزرگ',
+            fontPreviewTitle: 'پیش‌نمایش',
+            fontPreviewText: 'این یک متن نمونه است تا اندازه فونت را ببینید. ساعت‌های زنده، تاریخ شمسی، مناسبت‌ها و همه‌چیز به این اندازه نمایش داده می‌شود.',
+            fontSaved: '✅ اندازه فونت ذخیره شد',
+            // ادمین
             adminLoginTitle: 'پنل مدیریت', adminLoginSub: 'لطفاً رمز عبور را وارد کنید',
             loginBtnText: 'ورود به پنل',
             adminEditorTitle: 'ویرایشگر سایت',
@@ -1342,6 +1826,27 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             noResult: 'No results found for your search',
             noWorldEvent: 'No international event today',
             worldEvent: 'World Event',
+            menuHome: 'Home',
+            menuNowruz: 'Nowruz Countdown',
+            menuShamsi: 'Persian Date',
+            menuEvents: 'Events',
+            menuFont: 'Font Size',
+            menuPersonal: 'Personal Event',
+            nowruzTitle: 'Nowruz Countdown',
+            nowruzSub: 'Until the New Year moment',
+            cdDays: 'Days', cdHours: 'Hours', cdMinutes: 'Minutes', cdSeconds: 'Seconds',
+            nowruzPassed: '🎉 Happy Nowruz! New Year has begun 🎉',
+            nowruzTarget: 'Nowruz {year} — {date}',
+            nowruzNote: 'Equinox moment: {time} (Tehran time)',
+            fontTitle: 'Font Size',
+            fontSub: 'Adjust the text size of the site — saved automatically',
+            fontSmall: 'A− Small',
+            fontDefault: 'A Default',
+            fontLarge: 'A+ Large',
+            fontXLarge: 'A++ Extra Large',
+            fontPreviewTitle: 'Preview',
+            fontPreviewText: 'This is a sample text to see the font size. Live clocks, Persian dates, events and everything is displayed at this size.',
+            fontSaved: '✅ Font size saved',
             adminLoginTitle: 'Admin Panel', adminLoginSub: 'Please enter the password',
             loginBtnText: 'Login',
             adminEditorTitle: 'Site Editor',
@@ -1393,6 +1898,27 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             noResult: 'لا توجد نتائج لبحثك',
             noWorldEvent: 'لا توجد مناسبة دولية اليوم',
             worldEvent: 'مناسبة عالمية',
+            menuHome: 'الرئيسية',
+            menuNowruz: 'عد تنازلي للنوروز',
+            menuShamsi: 'التاريخ الشمسي',
+            menuEvents: 'المناسبات',
+            menuFont: 'حجم الخط',
+            menuPersonal: 'مناسبة شخصية',
+            nowruzTitle: 'عد تنازلي للنوروز',
+            nowruzSub: 'حتى لحظة السنة الجديدة',
+            cdDays: 'أيام', cdHours: 'ساعات', cdMinutes: 'دقائق', cdSeconds: 'ثواني',
+            nowruzPassed: '🎉 نوروز مبارك! بدأت السنة الجديدة 🎉',
+            nowruzTarget: 'نوروز {year} — {date}',
+            nowruzNote: 'لحظة الاعتدال: {time} (بتوقيت طهران)',
+            fontTitle: 'حجم الخط',
+            fontSub: 'اضبط حجم نص الموقع — يُحفظ تلقائياً',
+            fontSmall: 'A− صغير',
+            fontDefault: 'A افتراضي',
+            fontLarge: 'A+ كبير',
+            fontXLarge: 'A++ كبير جداً',
+            fontPreviewTitle: 'معاينة',
+            fontPreviewText: 'هذا نص تجريبي لرؤية حجم الخط. الساعات المباشرة والتواريخ والمناسبات كلها تُعرض بهذا الحجم.',
+            fontSaved: '✅ تم حفظ حجم الخط',
             adminLoginTitle: 'لوحة الإدارة', adminLoginSub: 'الرجاء إدخال كلمة المرور',
             loginBtnText: 'دخول',
             adminEditorTitle: 'محرر الموقع',
@@ -1463,7 +1989,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
             gregorian: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
         },
         ar: {
-            jalali: ['فarvardin', 'أرديبهشت', 'خرداد', 'تير', 'مرداد', 'شهريور', 'مهر', 'آبان', 'آذر', 'دي', 'بهمن', 'إسفند'],
+            jalali: ['فروردین', 'أرديبهشت', 'خرداد', 'تير', 'مرداد', 'شهريور', 'مهر', 'آبان', 'آذر', 'دي', 'بهمن', 'إسفند'],
             gregorian: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
         }
     };
@@ -1567,7 +2093,8 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         locations: 'tiw_locations',
         site: 'tiw_site',
         lang: 'tiw_lang',
-        personal: 'tiw_personal_events'
+        personal: 'tiw_personal_events',
+        fontSize: 'tiw_font_size'
     };
 
     function loadData(key, defaultValue) {
@@ -1584,6 +2111,17 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
     let SITE = loadData(STORAGE_KEYS.site, DEFAULT_SITE);
     let currentLang = loadData(STORAGE_KEYS.lang, 'fa');
     let PERSONAL_EVENTS = loadData(STORAGE_KEYS.personal, []);
+    let currentFontSize = loadData(STORAGE_KEYS.fontSize, 16);
+
+    function applyFontSize(size) {
+        currentFontSize = size;
+        document.documentElement.style.setProperty('--base-font-size', size + 'px');
+        document.documentElement.style.fontSize = size + 'px';
+        saveData(STORAGE_KEYS.fontSize, size);
+        document.querySelectorAll('.font-btn').forEach(b => {
+            b.classList.toggle('active', parseInt(b.dataset.size) === size);
+        });
+    }
 
     function gregorianToJalali(gy, gm, gd) {
         const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
@@ -1608,6 +2146,100 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         } else {
             return `${toLocaleNum(d, lang)} ${monthName} ${toLocaleNum(y, lang)}`;
         }
+    }
+
+    // محاسبه تاریخ نوروز (تقریبی — ۱ فروردین)
+    function getNowruzInfo() {
+        const now = new Date();
+        // سال شمسی فعلی
+        const persianFmt = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+            timeZone: 'Asia/Tehran',
+            year: 'numeric', month: 'numeric', day: 'numeric'
+        });
+        const parts = persianFmt.formatToParts(now);
+        const getP = (t) => parts.find(p => p.type === t)?.value || '';
+        const currentJY = parseInt(getP('year'));
+        const currentJM = parseInt(getP('month'));
+        const currentJD = parseInt(getP('day'));
+
+        // اگر به نوروز رسیدیم یا گذشته، سال بعد
+        let targetJY = currentJY;
+        if (currentJM > 1 || (currentJM === 1 && currentJD > 1)) {
+            targetJY = currentJY + 1;
+        }
+
+        // پیدا کردن تاریخ میلادی ۱ فروردین سال targetJY
+        // روش: از اول ژانویه سال میلادی فعلی شروع می‌کنیم و روز به روز جلو می‌رویم
+        // (الگوریتم سریع‌تر: از ۲۰ مارس به بعد جستجو)
+        const startYear = now.getFullYear();
+        let nowruzDate = null;
+
+        for (let y = startYear; y <= startYear + 1; y++) {
+            for (let m = 2; m <= 3; m++) {
+                for (let d = 19; d <= 22; d++) {
+                    const test = new Date(y, m, d, 12, 0, 0);
+                    const p = persianFmt.formatToParts(test);
+                    const py = parseInt(p.find(x => x.type === 'year')?.value);
+                    const pm = parseInt(p.find(x => x.type === 'month')?.value);
+                    const pd = parseInt(p.find(x => x.type === 'day')?.value);
+                    if (py === targetJY && pm === 1 && pd === 1) {
+                        nowruzDate = test;
+                        break;
+                    }
+                }
+                if (nowruzDate) break;
+            }
+            if (nowruzDate) break;
+        }
+
+        return { targetJY, nowruzDate };
+    }
+
+    function updateNowruzCountdown() {
+        const { targetJY, nowruzDate } = getNowruzInfo();
+        const t = TRANSLATIONS[currentLang];
+
+        if (!nowruzDate) return;
+
+        const now = new Date();
+        const diff = nowruzDate - now;
+
+        const yearBadge = document.getElementById('nowruzYearBadge');
+        const infoEl = document.getElementById('nowruzInfo');
+
+        yearBadge.textContent = `نوروز ${toLocaleNum(targetJY, currentLang)}`;
+
+        if (diff <= 0 && diff > -86400000) {
+            // امروز نوروز است
+            document.getElementById('cdDays').textContent = toLocaleNum(0, currentLang);
+            document.getElementById('cdHours').textContent = toLocaleNum(0, currentLang);
+            document.getElementById('cdMinutes').textContent = toLocaleNum(0, currentLang);
+            document.getElementById('cdSeconds').textContent = toLocaleNum(0, currentLang);
+            infoEl.innerHTML = `<strong>${t.nowruzPassed}</strong>`;
+            return;
+        }
+
+        const totalSec = Math.floor(Math.abs(diff) / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        document.getElementById('cdDays').textContent = toLocaleNum(days, currentLang);
+        document.getElementById('cdHours').textContent = toLocaleNum(String(hours).padStart(2, '0'), currentLang);
+        document.getElementById('cdMinutes').textContent = toLocaleNum(String(minutes).padStart(2, '0'), currentLang);
+        document.getElementById('cdSeconds').textContent = toLocaleNum(String(seconds).padStart(2, '0'), currentLang);
+
+        // اطلاعات تاریخ نوروز
+        const [ny, nm, nd] = [
+            nowruzDate.getFullYear(),
+            nowruzDate.getMonth() + 1,
+            nowruzDate.getDate()
+        ];
+        const gDate = formatGregorianDate(nd, nm, ny, currentLang);
+        const [jy2, jm2, jd2] = gregorianToJalali(ny, nm, nd);
+        const jDate = `${toLocaleNum(jd2, currentLang)} ${MONTHS[currentLang].jalali[jm2 - 1]} ${toLocaleNum(jy2, currentLang)}`;
+        infoEl.innerHTML = `${t.nowruzTarget.replace('{year}', toLocaleNum(targetJY, currentLang)).replace('{date}', jDate)}<br><span style="opacity:0.8">(${gDate})</span>`;
     }
 
     function setLanguage(lang) {
@@ -1644,7 +2276,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         document.getElementById('worldCardTitle').textContent = t.worldCardTitle;
         document.getElementById('worldCardSub').textContent = t.worldCardSub;
 
-        // بخش مناسبت‌های شخصی
         document.getElementById('personalTitle').textContent = t.personalTitle;
         document.getElementById('personalCardTitle').textContent = t.personalCardTitle;
         document.getElementById('personalCardSub').textContent = t.personalCardSub;
@@ -1659,6 +2290,25 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         document.getElementById('footerMade').innerHTML = t.footerMade;
         document.getElementById('footerAuthor').textContent = t.footerAuthor;
         document.getElementById('footerNote').textContent = t.footerNote;
+
+        // نوروز
+        document.getElementById('nowruzTitle').textContent = t.nowruzTitle;
+        document.getElementById('nowruzSub').textContent = t.nowruzSub;
+        document.getElementById('cdDaysLbl').textContent = t.cdDays;
+        document.getElementById('cdHoursLbl').textContent = t.cdHours;
+        document.getElementById('cdMinutesLbl').textContent = t.cdMinutes;
+        document.getElementById('cdSecondsLbl').textContent = t.cdSeconds;
+
+        // فونت
+        document.getElementById('fontTitle').textContent = t.fontTitle;
+        document.getElementById('fontSub').textContent = t.fontSub;
+        document.getElementById('fontPreview').querySelector('.font-preview-title').textContent = t.fontPreviewTitle;
+        document.getElementById('fontPreview').querySelector('p').textContent = t.fontPreviewText;
+        const fontBtns = document.querySelectorAll('.font-btn');
+        if (fontBtns[0]) fontBtns[0].textContent = t.fontSmall;
+        if (fontBtns[1]) fontBtns[1].textContent = t.fontDefault;
+        if (fontBtns[2]) fontBtns[2].textContent = t.fontLarge;
+        if (fontBtns[3]) fontBtns[3].textContent = t.fontXLarge;
 
         document.getElementById('adminLoginTitle').textContent = t.adminLoginTitle;
         document.getElementById('adminLoginSub').textContent = t.adminLoginSub;
@@ -1685,6 +2335,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         updateEvents();
         renderPersonalEvents();
         applyFilters();
+        updateNowruzCountdown();
     }
 
     const grid = document.getElementById('clockGrid');
@@ -1774,7 +2425,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
 
                 timeEl.innerHTML = `<span class="main-time">${toLocaleNum(hh, lang)}:${toLocaleNum(mm, lang)}</span><span class="seconds">${toLocaleNum(ss, lang)}</span>`;
 
-                // استفاده از تابع جدید برای نمایش تاریخ میلادی با ترتیب درست
                 dateEl.textContent = formatGregorianDate(d, m, y, lang);
 
                 const [jy, jm, jd] = gregorianToJalali(parseInt(y), parseInt(m), parseInt(d));
@@ -1814,9 +2464,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         }
     }
 
-    // ============================================================
-    // مناسبت‌های شخصی
-    // ============================================================
     function renderPersonalEvents() {
         const container = document.getElementById('personalEventsList');
         const lang = currentLang;
@@ -1877,7 +2524,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         });
     }
 
-    // تابع جدید برای پاک کردن مناسبت‌های گذشته
     function cleanOldPersonalEvents() {
         const now = new Date();
         const parts = new Intl.DateTimeFormat('en-GB', {
@@ -1895,7 +2541,6 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         }
     }
 
-    // فراخوانی تابع پاک‌سازی قبل از رندر
     cleanOldPersonalEvents();
 
     function escapeHtml(text) {
@@ -1904,7 +2549,96 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         return div.innerHTML;
     }
 
-    // مودال مناسبت شخصی
+    // ========== منوی سه‌نقطه ==========
+    const kebabBtn = document.getElementById('kebabBtn');
+    const kebabMenu = document.getElementById('kebabMenu');
+
+    function closeKebabMenu() {
+        kebabMenu.classList.remove('open');
+        kebabBtn.classList.remove('open');
+    }
+
+    kebabBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        kebabMenu.classList.toggle('open');
+        kebabBtn.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!kebabMenu.contains(e.target) && !kebabBtn.contains(e.target)) {
+            closeKebabMenu();
+        }
+    });
+
+    // ========== مودال‌ها ==========
+    const nowruzModal = document.getElementById('nowruzModal');
+    const fontModal = document.getElementById('fontModal');
+
+    function openNowruzModal() {
+        nowruzModal.classList.add('active');
+        updateNowruzCountdown();
+    }
+
+    function openFontModal() {
+        fontModal.classList.add('active');
+        applyFontSize(currentFontSize);
+    }
+
+    function closeModal(modal) {
+        modal.classList.remove('active');
+    }
+
+    document.querySelectorAll('.page-modal-close').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const which = btn.dataset.close;
+            if (which === 'nowruz') closeModal(nowruzModal);
+            if (which === 'font') closeModal(fontModal);
+        });
+    });
+
+    nowruzModal.addEventListener('click', (e) => {
+        if (e.target === nowruzModal) closeModal(nowruzModal);
+    });
+
+    fontModal.addEventListener('click', (e) => {
+        if (e.target === fontModal) closeModal(fontModal);
+    });
+
+    // ========== عملکرد منوها ==========
+    document.querySelectorAll('.menu-link[data-action]').forEach(link => {
+        link.addEventListener('click', () => {
+            const action = link.dataset.action;
+            closeKebabMenu();
+
+            if (action === 'nowruz') {
+                openNowruzModal();
+            } else if (action === 'font') {
+                openFontModal();
+            } else if (action === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (action === 'shamsi') {
+                document.getElementById('eventsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (action === 'events') {
+                document.getElementById('eventsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (action === 'personal') {
+                document.getElementById('personalSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ========== دکمه‌های فونت ==========
+    document.querySelectorAll('.font-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const size = parseInt(btn.dataset.size);
+            applyFontSize(size);
+            const status = document.getElementById('fontStatus');
+            status.className = 'font-status success';
+            status.textContent = TRANSLATIONS[currentLang].fontSaved;
+            setTimeout(() => { status.className = 'font-status'; }, 2000);
+        });
+    });
+
+    // ========== مناسبت شخصی ==========
     const personalModal = document.getElementById('personalModalOverlay');
     const personalDateInput = document.getElementById('personalDateInput');
     const personalDescInput = document.getElementById('personalDescInput');
@@ -1960,9 +2694,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         }, 1200);
     });
 
-    // ============================================================
-    // جستجو و فیلتر
-    // ============================================================
+    // ========== جستجو و فیلتر ==========
     const searchInput = document.getElementById('searchInput');
     const filterChips = document.getElementById('filterChips');
     let activeFilter = 'all';
@@ -1974,6 +2706,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         if (searchInput.value === 'TimeZoneParsa') {
             openAdminPanel();
             searchInput.value = '';
+            applyFilters();
             return;
         }
 
@@ -2017,9 +2750,7 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         applyFilters();
     });
 
-    // ============================================================
-    // پنل مدیریت
-    // ============================================================
+    // ========== پنل مدیریت ==========
     const ADMIN_PASSWORD = 'Parsa3361';
     const overlay = document.getElementById('adminOverlay');
     const passwordScreen = document.getElementById('passwordScreen');
@@ -2137,6 +2868,10 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         SITE = JSON.parse(JSON.stringify(DEFAULT_SITE));
         PERSONAL_EVENTS = [];
         currentLang = 'fa';
+        currentFontSize = 16;
+        activeFilter = 'all';
+        document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+        applyFontSize(16);
         setLanguage(currentLang);
         loadEditorValues();
         showStatus(TRANSLATIONS[currentLang].resetSuccess, 'success');
@@ -2154,12 +2889,20 @@ body[dir="ltr"] .personal-card::before { right: auto; left: 0; }
         });
     });
 
+    // ========== شروع ==========
+    applyFontSize(currentFontSize);
     setLanguage(currentLang);
     setInterval(updateClocks, 1000);
     setInterval(updateEvents, 60000);
+    setInterval(updateNowruzCountdown, 1000);
 
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) { updateClocks(); updateEvents(); renderPersonalEvents(); }
+        if (!document.hidden) {
+            updateClocks();
+            updateEvents();
+            renderPersonalEvents();
+            updateNowruzCountdown();
+        }
     });
 
 })();
