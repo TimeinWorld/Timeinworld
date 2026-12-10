@@ -853,9 +853,10 @@ body[dir="ltr"] .lang-switcher { left: 1.5rem; right: auto; }
 
 .search-box { flex: 1; min-width: 250px; max-width: 400px; position: relative; }
 
+/* رفع هم‌پوشانی آیکون با متن: padding افزایش یافت */
 .search-box input {
     width: 100%;
-    padding: 0.8rem 1rem 0.8rem 2.8rem;
+    padding: 0.8rem 2.8rem 0.8rem 3rem;
     border: 2px solid transparent;
     background: var(--bg);
     border-radius: var(--radius-md);
@@ -866,7 +867,7 @@ body[dir="ltr"] .lang-switcher { left: 1.5rem; right: auto; }
     outline: none;
 }
 
-body[dir="ltr"] .search-box input { padding: 0.8rem 2.8rem 0.8rem 1rem; }
+body[dir="ltr"] .search-box input { padding: 0.8rem 3rem 0.8rem 2.8rem; }
 
 .search-box input:focus {
     border-color: var(--navy-500);
@@ -883,6 +884,7 @@ body[dir="ltr"] .search-box input { padding: 0.8rem 2.8rem 0.8rem 1rem; }
     stroke: var(--text-secondary);
     fill: none;
     stroke-width: 2;
+    pointer-events: none;
 }
 
 body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
@@ -957,6 +959,11 @@ body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
     animation: cardIn 0.5s ease backwards;
 }
 
+.clock-card.pinned {
+    border-color: rgba(255, 179, 71, 0.5);
+    box-shadow: 0 6px 20px rgba(255, 179, 71, 0.2);
+}
+
 @keyframes cardIn {
     from { opacity: 0; transform: translateY(20px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
@@ -985,7 +992,7 @@ body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
     z-index: 1;
 }
 
-.location-info { display: flex; flex-direction: column; gap: 0.15rem; }
+.location-info { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; }
 
 .city-name {
     font-size: 1.35rem;
@@ -993,6 +1000,9 @@ body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
     color: var(--navy-800);
     letter-spacing: -0.02em;
     line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .country-name {
@@ -1001,6 +1011,46 @@ body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 1.5px;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+/* دکمه پین کردن */
+.pin-btn {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(10, 22, 40, 0.04);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+.pin-btn:hover {
+    background: rgba(255, 179, 71, 0.2);
+    color: #a86a00;
+    transform: scale(1.1);
+}
+
+.pin-btn.pinned {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-coral));
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 179, 71, 0.4);
+}
+
+.pin-btn.pinned:hover {
+    transform: scale(1.1) rotate(-15deg);
 }
 
 .flag-badge {
@@ -1921,7 +1971,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
                 <div class="about-value">
                     <a href="https://p-tgroup.github.io/abzar_kadeh/" target="_blank" rel="noopener noreferrer" class="about-site-link">
                         <span class="about-site-icon">🧰</span>
-                        <span class="about-site-name">ابزارکده</span>
+                        <span class="about-site-name" id="aboutSiteName">ابزارکده</span>
                         <span class="about-site-arrow">↗</span>
                     </a>
                 </div>
@@ -2086,6 +2136,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             aboutCreatorLabel: 'سازنده',
             aboutOtherSitesLabel: 'دیگر سایت‌های ما',
             aboutFooter: 'ساخته شده با ♥ برای کاربران فارسی‌زبان',
+            aboutSiteName: 'ابزارکده',
             nowruzTitle: 'نوروز',
             nowruzSub: 'تا لحظه تحویل سال نو',
             cdDays: 'روز', cdHours: 'ساعت', cdMinutes: 'دقیقه', cdSeconds: 'ثانیه',
@@ -2111,6 +2162,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             themeYellow: 'زرد',
             themeYellowDesc: 'شاد و روشن',
             themeSaved: '✅ تم ذخیره شد',
+            pinCity: 'پین کردن',
+            unpinCity: 'برداشتن پین',
             adminLoginTitle: 'پنل مدیریت', adminLoginSub: 'لطفاً رمز عبور را وارد کنید',
             loginBtnText: 'ورود به پنل',
             adminEditorTitle: 'ویرایشگر سایت',
@@ -2175,6 +2228,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             aboutCreatorLabel: 'Developer',
             aboutOtherSitesLabel: 'Our Other Sites',
             aboutFooter: 'Made with ♥ for Persian-speaking users',
+            aboutSiteName: 'AbzarKadeh',
             nowruzTitle: 'Nowruz',
             nowruzSub: 'Until the New Year moment',
             cdDays: 'Days', cdHours: 'Hours', cdMinutes: 'Minutes', cdSeconds: 'Seconds',
@@ -2200,6 +2254,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             themeYellow: 'Yellow',
             themeYellowDesc: 'Bright and cheerful',
             themeSaved: '✅ Theme saved',
+            pinCity: 'Pin',
+            unpinCity: 'Unpin',
             adminLoginTitle: 'Admin Panel', adminLoginSub: 'Please enter the password',
             loginBtnText: 'Login',
             adminEditorTitle: 'Site Editor',
@@ -2264,6 +2320,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             aboutCreatorLabel: 'المطور',
             aboutOtherSitesLabel: 'مواقعنا الأخرى',
             aboutFooter: 'صُنع بـ ♥ للمستخدمين الناطقين بالفارسية',
+            aboutSiteName: 'أبزاركده',
             nowruzTitle: 'نوروز',
             nowruzSub: 'حتى لحظة السنة الجديدة',
             cdDays: 'أيام', cdHours: 'ساعات', cdMinutes: 'دقائق', cdSeconds: 'ثواني',
@@ -2289,6 +2346,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             themeYellow: 'أصفر',
             themeYellowDesc: 'مشرق ومبهج',
             themeSaved: '✅ تم حفظ السمة',
+            pinCity: 'تثبيت',
+            unpinCity: 'إلغاء التثبيت',
             adminLoginTitle: 'لوحة الإدارة', adminLoginSub: 'الرجاء إدخال كلمة المرور',
             loginBtnText: 'دخول',
             adminEditorTitle: 'محرر الموقع',
@@ -2488,7 +2547,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         lang: 'tiw_lang',
         personal: 'tiw_personal_events',
         fontSize: 'tiw_font_size',
-        theme: 'tiw_theme'
+        theme: 'tiw_theme',
+        pinned: 'tiw_pinned_cities'
     };
 
     function loadData(key, defaultValue) {
@@ -2507,6 +2567,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
     let PERSONAL_EVENTS = loadData(STORAGE_KEYS.personal, []);
     let currentFontSize = loadData(STORAGE_KEYS.fontSize, 16);
     let currentTheme = loadData(STORAGE_KEYS.theme, 'blue');
+    let PINNED_CITIES = loadData(STORAGE_KEYS.pinned, []);
 
     function applyTheme(themeKey) {
         const theme = THEMES[themeKey] || THEMES.blue;
@@ -2557,6 +2618,30 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             });
             grid.appendChild(btn);
         });
+    }
+
+    // ========== پین کردن شهرها ==========
+    function togglePin(tz) {
+        const idx = PINNED_CITIES.indexOf(tz);
+        if (idx === -1) {
+            PINNED_CITIES.push(tz);
+        } else {
+            PINNED_CITIES.splice(idx, 1);
+        }
+        saveData(STORAGE_KEYS.pinned, PINNED_CITIES);
+        buildCards();
+        applyFilters();
+    }
+
+    function isPinned(tz) {
+        return PINNED_CITIES.indexOf(tz) !== -1;
+    }
+
+    function getSortedLocations() {
+        // پین‌شده‌ها اول، بعد بقیه با ترتیب اصلی
+        const pinned = LOCATIONS.filter(l => isPinned(l.tz));
+        const unpinned = LOCATIONS.filter(l => !isPinned(l.tz));
+        return [...pinned, ...unpinned];
     }
 
     function gregorianToJalali(gy, gm, gd) {
@@ -2744,6 +2829,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         document.getElementById('aboutCreatorLabel').textContent = t.aboutCreatorLabel;
         document.getElementById('aboutOtherSitesLabel').textContent = t.aboutOtherSitesLabel;
         document.getElementById('aboutFooter').textContent = t.aboutFooter;
+        document.getElementById('aboutSiteName').textContent = t.aboutSiteName;
 
         document.getElementById('adminLoginTitle').textContent = t.adminLoginTitle;
         document.getElementById('adminLoginSub').textContent = t.adminLoginSub;
@@ -2790,10 +2876,12 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         grid.innerHTML = '';
         allCards = [];
         const t = TRANSLATIONS[currentLang];
+        const sortedLocations = getSortedLocations();
 
-        LOCATIONS.forEach((loc, idx) => {
+        sortedLocations.forEach((loc, idx) => {
             const card = document.createElement('div');
-            card.className = 'clock-card';
+            const pinned = isPinned(loc.tz);
+            card.className = 'clock-card' + (pinned ? ' pinned' : '');
             card.dataset.continent = loc.continent;
             card.dataset.tz = loc.tz;
             card.dataset.search = (loc.tz + ' ' + (CITY_NAMES[loc.tz]?.fa || '') + ' ' + (CITY_NAMES[loc.tz]?.en || '') + ' ' + (CITY_NAMES[loc.tz]?.ar || '')).toLowerCase();
@@ -2807,13 +2895,18 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             const cityDisplay = names ? (names[currentLang] || names.fa) : loc.tz;
             const countryDisplay = names ? (names.country[currentLang] || names.country.fa) : '';
 
+            const pinLabel = pinned ? t.unpinCity : t.pinCity;
+
             card.innerHTML = `
                 <div class="card-header">
                     <div class="location-info">
                         <div class="city-name">${cityDisplay}</div>
                         <div class="country-name">${countryDisplay}</div>
                     </div>
-                    <div class="flag-badge">${loc.flag}</div>
+                    <div class="card-actions">
+                        <button class="pin-btn${pinned ? ' pinned' : ''}" data-tz="${loc.tz}" title="${pinLabel}" aria-label="${pinLabel}">📍</button>
+                        <div class="flag-badge">${loc.flag}</div>
+                    </div>
                 </div>
                 <div class="time-display" id="time-${tzId}">
                     <span class="main-time">--:--</span><span class="seconds">--</span>
@@ -2831,7 +2924,15 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             allCards.push(card);
         });
 
-        clockCountEl.textContent = toLocaleNum(LOCATIONS.length, currentLang);
+        // اتصال دکمه‌های پین
+        grid.querySelectorAll('.pin-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePin(btn.dataset.tz);
+            });
+        });
+
+        clockCountEl.textContent = toLocaleNum(sortedLocations.length, currentLang);
     }
 
     function updateClocks() {
@@ -3337,6 +3438,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         LOCATIONS = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
         SITE = JSON.parse(JSON.stringify(DEFAULT_SITE));
         PERSONAL_EVENTS = [];
+        PINNED_CITIES = [];
         currentLang = 'fa';
         currentFontSize = 16;
         currentTheme = 'blue';
