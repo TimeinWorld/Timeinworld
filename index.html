@@ -121,12 +121,11 @@ body::before {
 .kebab-wrapper {
     position: absolute;
     top: 1.5rem;
-    right: 1.5rem;   /* همیشه راست — چه RTL چه LTR */
+    right: 1.5rem;
     left: auto;
     z-index: 200;
 }
 
-/* در حالت LTR هم همچنان راست بماند */
 body[dir="ltr"] .kebab-wrapper { right: 1.5rem; left: auto; }
 
 .kebab-btn {
@@ -163,7 +162,6 @@ body[dir="ltr"] .kebab-wrapper { right: 1.5rem; left: auto; }
     transform: rotate(90deg);
 }
 
-/* منوی عمودی — هر لینک یک ردیف کامل */
 .kebab-menu {
     position: absolute;
     top: 60px;
@@ -234,7 +232,6 @@ body[dir="ltr"] .menu-link:hover { transform: translateX(3px); }
     margin: 0.35rem 0.5rem;
 }
 
-/* زیرمنوی شخصی‌سازی */
 .menu-submenu {
     display: none;
     flex-direction: column;
@@ -614,6 +611,135 @@ body[dir="ltr"] .theme-btn.active::after { right: auto; left: 0.5rem; }
     background: rgba(52, 211, 153, 0.15);
     color: #0d7a5a;
     border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+/* ==================== صفحه درباره ما ==================== */
+.about-page-modal {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    text-align: center;
+}
+
+.about-hero {
+    margin-bottom: 1.5rem;
+}
+
+.about-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    animation: flowerSpin 6s ease infinite;
+}
+
+.about-page-modal h2 {
+    justify-content: center;
+    margin-bottom: 0.25rem;
+}
+
+.about-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    border: 1px solid rgba(10, 22, 40, 0.08);
+    box-shadow: 0 4px 16px rgba(10, 22, 40, 0.06);
+    text-align: right;
+}
+
+body[dir="ltr"] .about-card { text-align: left; }
+
+.about-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    flex-wrap: wrap;
+}
+
+.about-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.about-label-icon {
+    font-size: 1.1rem;
+}
+
+.about-value {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.about-creator-badge {
+    display: inline-block;
+    padding: 0.4rem 1.1rem;
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+    color: #fff;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.2);
+}
+
+.about-divider {
+    height: 1px;
+    background: rgba(10, 22, 40, 0.08);
+    margin: 0.5rem 0;
+}
+
+.about-site-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    background: rgba(0, 212, 255, 0.08);
+    border: 1.5px solid rgba(0, 212, 255, 0.25);
+    border-radius: 100px;
+    color: var(--theme-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: all 0.25s;
+}
+
+.about-site-link:hover {
+    background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(10, 22, 40, 0.25);
+}
+
+.about-site-icon { font-size: 1.1rem; }
+.about-site-name { font-weight: 800; }
+.about-site-arrow {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: transform 0.2s;
+}
+
+.about-site-link:hover .about-site-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+.about-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(10, 22, 40, 0.1);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .about-row { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+    .about-value { justify-content: flex-start; }
 }
 
 /* ==================== بقیه استایل‌های قبلی ==================== */
@@ -1540,9 +1666,9 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
     <div class="kebab-wrapper">
         <button class="kebab-btn" id="kebabBtn" aria-label="منو">⋮</button>
         <div class="kebab-menu" id="kebabMenu">
-            <a class="menu-link" data-action="home">
-                <span class="menu-icon">🏠</span>
-                <span class="menu-text" data-i18n="menuHome">خانه</span>
+            <a class="menu-link" data-action="about">
+                <span class="menu-icon">ℹ️</span>
+                <span class="menu-text" data-i18n="menuAbout">درباره ما</span>
             </a>
             <a class="menu-link" data-action="nowruz">
                 <span class="menu-icon">🌸</span>
@@ -1758,11 +1884,53 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         <h2>🎨 <span id="themeTitle">تغییر تم</span></h2>
         <div class="page-modal-sub" id="themeSub">رنگ اصلی سایت را انتخاب کنید — فقط رنگ تم عوض می‌شود</div>
 
-        <div class="theme-grid" id="themeGrid">
-            <!-- دکمه‌ها با JS ساخته می‌شوند -->
-        </div>
+        <div class="theme-grid" id="themeGrid"></div>
 
         <div class="theme-status" id="themeStatus"></div>
+    </div>
+</div>
+
+<!-- ========== مودال درباره ما ========== -->
+<div class="page-modal-overlay" id="aboutModal">
+    <div class="page-modal about-page-modal">
+        <button class="page-modal-close" data-close="about">✕</button>
+        <div class="about-hero">
+            <div class="about-icon">✨</div>
+            <h2 id="aboutTitle">درباره ما</h2>
+            <div class="page-modal-sub" id="aboutSub">Time in World — ساعت و تاریخ زنده جهان</div>
+        </div>
+
+        <div class="about-card">
+            <div class="about-row">
+                <div class="about-label">
+                    <span class="about-label-icon">👨‍💻</span>
+                    <span id="aboutCreatorLabel">سازنده</span>
+                </div>
+                <div class="about-value">
+                    <span class="about-creator-badge">P.T</span>
+                </div>
+            </div>
+
+            <div class="about-divider"></div>
+
+            <div class="about-row">
+                <div class="about-label">
+                    <span class="about-label-icon">🌐</span>
+                    <span id="aboutOtherSitesLabel">دیگر سایت‌های ما</span>
+                </div>
+                <div class="about-value">
+                    <a href="https://p-tgroup.github.io/abzar_kadeh/" target="_blank" rel="noopener noreferrer" class="about-site-link">
+                        <span class="about-site-icon">🧰</span>
+                        <span class="about-site-name">ابزارکده</span>
+                        <span class="about-site-arrow">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-footer" id="aboutFooter">
+            ساخته شده با ♥ برای کاربران فارسی‌زبان
+        </div>
     </div>
 </div>
 
@@ -1905,7 +2073,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             noResult: 'نتیجه‌ای برای جستجوی شما یافت نشد',
             noWorldEvent: 'مناسبت بین‌المللی ثبت نشده',
             worldEvent: 'مناسبت جهانی',
-            menuHome: 'خانه',
+            menuAbout: 'درباره ما',
             menuNowruz: 'نوروز',
             menuShamsi: 'تاریخ شمسی',
             menuEvents: 'مناسبت‌ها',
@@ -1913,6 +2081,11 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             menuCustomize: 'شخصی‌سازی',
             menuFont: 'اندازه فونت',
             menuTheme: 'تغییر تم',
+            aboutTitle: 'درباره ما',
+            aboutSub: 'Time in World — ساعت و تاریخ زنده جهان',
+            aboutCreatorLabel: 'سازنده',
+            aboutOtherSitesLabel: 'دیگر سایت‌های ما',
+            aboutFooter: 'ساخته شده با ♥ برای کاربران فارسی‌زبان',
             nowruzTitle: 'نوروز',
             nowruzSub: 'تا لحظه تحویل سال نو',
             cdDays: 'روز', cdHours: 'ساعت', cdMinutes: 'دقیقه', cdSeconds: 'ثانیه',
@@ -1989,7 +2162,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             noResult: 'No results found for your search',
             noWorldEvent: 'No international event today',
             worldEvent: 'World Event',
-            menuHome: 'Home',
+            menuAbout: 'About Us',
             menuNowruz: 'Nowruz',
             menuShamsi: 'Persian Date',
             menuEvents: 'Events',
@@ -1997,6 +2170,11 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             menuCustomize: 'Customize',
             menuFont: 'Font Size',
             menuTheme: 'Theme',
+            aboutTitle: 'About Us',
+            aboutSub: 'Time in World — Live world clock and date',
+            aboutCreatorLabel: 'Developer',
+            aboutOtherSitesLabel: 'Our Other Sites',
+            aboutFooter: 'Made with ♥ for Persian-speaking users',
             nowruzTitle: 'Nowruz',
             nowruzSub: 'Until the New Year moment',
             cdDays: 'Days', cdHours: 'Hours', cdMinutes: 'Minutes', cdSeconds: 'Seconds',
@@ -2073,7 +2251,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             noResult: 'لا توجد نتائج لبحثك',
             noWorldEvent: 'لا توجد مناسبة دولية اليوم',
             worldEvent: 'مناسبة عالمية',
-            menuHome: 'الرئيسية',
+            menuAbout: 'من نحن',
             menuNowruz: 'نوروز',
             menuShamsi: 'التاريخ الشمسي',
             menuEvents: 'المناسبات',
@@ -2081,6 +2259,11 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             menuCustomize: 'التخصيص',
             menuFont: 'حجم الخط',
             menuTheme: 'السمة',
+            aboutTitle: 'من نحن',
+            aboutSub: 'Time in World — ساعة وتاريخ العالم المباشر',
+            aboutCreatorLabel: 'المطور',
+            aboutOtherSitesLabel: 'مواقعنا الأخرى',
+            aboutFooter: 'صُنع بـ ♥ للمستخدمين الناطقين بالفارسية',
             nowruzTitle: 'نوروز',
             nowruzSub: 'حتى لحظة السنة الجديدة',
             cdDays: 'أيام', cdHours: 'ساعات', cdMinutes: 'دقائق', cdSeconds: 'ثواني',
@@ -2556,6 +2739,12 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         document.getElementById('themeTitle').textContent = t.themeTitle;
         document.getElementById('themeSub').textContent = t.themeSub;
 
+        document.getElementById('aboutTitle').textContent = t.aboutTitle;
+        document.getElementById('aboutSub').textContent = t.aboutSub;
+        document.getElementById('aboutCreatorLabel').textContent = t.aboutCreatorLabel;
+        document.getElementById('aboutOtherSitesLabel').textContent = t.aboutOtherSitesLabel;
+        document.getElementById('aboutFooter').textContent = t.aboutFooter;
+
         document.getElementById('adminLoginTitle').textContent = t.adminLoginTitle;
         document.getElementById('adminLoginSub').textContent = t.adminLoginSub;
         document.getElementById('adminPassword').placeholder = t.passwordPlaceholder;
@@ -2825,6 +3014,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
     const nowruzModal = document.getElementById('nowruzModal');
     const fontModal = document.getElementById('fontModal');
     const themeModal = document.getElementById('themeModal');
+    const aboutModal = document.getElementById('aboutModal');
 
     function openNowruzModal() {
         nowruzModal.classList.add('active');
@@ -2841,6 +3031,10 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         renderThemeButtons();
     }
 
+    function openAboutModal() {
+        aboutModal.classList.add('active');
+    }
+
     function closeModal(modal) {
         modal.classList.remove('active');
     }
@@ -2851,6 +3045,7 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             if (which === 'nowruz') closeModal(nowruzModal);
             if (which === 'font') closeModal(fontModal);
             if (which === 'theme') closeModal(themeModal);
+            if (which === 'about') closeModal(aboutModal);
         });
     });
 
@@ -2864,6 +3059,10 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
 
     themeModal.addEventListener('click', (e) => {
         if (e.target === themeModal) closeModal(themeModal);
+    });
+
+    aboutModal.addEventListener('click', (e) => {
+        if (e.target === aboutModal) closeModal(aboutModal);
     });
 
     // ========== عملکرد منوها ==========
@@ -2885,8 +3084,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
                 openFontModal();
             } else if (action === 'theme') {
                 openThemeModal();
-            } else if (action === 'home') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (action === 'about') {
+                openAboutModal();
             } else if (action === 'shamsi') {
                 document.getElementById('eventsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
             } else if (action === 'events') {
@@ -3182,4 +3381,4 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
 })();
 </script>
 </body>
-          </html>
+  </html>
