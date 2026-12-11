@@ -743,10 +743,12 @@ body[dir="ltr"] .about-card { text-align: left; }
 }
 
 /* ==================== بقیه استایل‌های قبلی ==================== */
+/* زبان‌سوییچر: همیشه بالا-چپ، بدون تغییر در RTL/LTR */
 .lang-switcher {
     position: absolute;
     top: 1.5rem;
     left: 1.5rem;
+    right: auto;
     z-index: 100;
     display: flex;
     gap: 0.35rem;
@@ -853,7 +855,6 @@ body[dir="ltr"] .lang-switcher { left: 1.5rem; right: auto; }
 
 .search-box { flex: 1; min-width: 250px; max-width: 400px; position: relative; }
 
-/* رفع هم‌پوشانی آیکون با متن: padding افزایش یافت */
 .search-box input {
     width: 100%;
     padding: 0.8rem 2.8rem 0.8rem 3rem;
@@ -1020,7 +1021,7 @@ body[dir="ltr"] .search-box svg { right: auto; left: 0.9rem; }
     flex-shrink: 0;
 }
 
-/* دکمه پین کردن */
+/* دکمه ستاره (پین) */
 .pin-btn {
     width: 32px; height: 32px;
     border-radius: 10px;
@@ -1681,8 +1682,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
     .events-grid { grid-template-columns: 1fr; }
     .admin-modal { padding: 1.25rem; }
     .lang-switcher { top: 0.75rem; padding: 0.25rem; }
-    body[dir="rtl"] .lang-switcher { left: 0.75rem; }
-    body[dir="ltr"] .lang-switcher { left: 0.75rem; }
+    body[dir="rtl"] .lang-switcher { left: 0.75rem; right: auto; }
+    body[dir="ltr"] .lang-switcher { left: 0.75rem; right: auto; }
     .lang-btn { padding: 0.35rem 0.7rem; font-size: 0.75rem; }
     .header { padding-top: 4.5rem; }
     .personal-header { flex-direction: column; align-items: stretch; }
@@ -2620,7 +2621,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         });
     }
 
-    // ========== پین کردن شهرها ==========
     function togglePin(tz) {
         const idx = PINNED_CITIES.indexOf(tz);
         if (idx === -1) {
@@ -2638,7 +2638,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
     }
 
     function getSortedLocations() {
-        // پین‌شده‌ها اول، بعد بقیه با ترتیب اصلی
         const pinned = LOCATIONS.filter(l => isPinned(l.tz));
         const unpinned = LOCATIONS.filter(l => !isPinned(l.tz));
         return [...pinned, ...unpinned];
@@ -2904,8 +2903,8 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
                         <div class="country-name">${countryDisplay}</div>
                     </div>
                     <div class="card-actions">
-                        <button class="pin-btn${pinned ? ' pinned' : ''}" data-tz="${loc.tz}" title="${pinLabel}" aria-label="${pinLabel}">📍</button>
                         <div class="flag-badge">${loc.flag}</div>
+                        <button class="pin-btn${pinned ? ' pinned' : ''}" data-tz="${loc.tz}" title="${pinLabel}" aria-label="${pinLabel}">⭐️</button>
                     </div>
                 </div>
                 <div class="time-display" id="time-${tzId}">
@@ -2924,7 +2923,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
             allCards.push(card);
         });
 
-        // اتصال دکمه‌های پین
         grid.querySelectorAll('.pin-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -3086,7 +3084,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         return div.innerHTML;
     }
 
-    // ========== منوی سه‌نقطه ==========
     const kebabBtn = document.getElementById('kebabBtn');
     const kebabMenu = document.getElementById('kebabMenu');
     const customizeSubmenu = document.getElementById('customizeSubmenu');
@@ -3111,7 +3108,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         }
     });
 
-    // ========== مودال‌ها ==========
     const nowruzModal = document.getElementById('nowruzModal');
     const fontModal = document.getElementById('fontModal');
     const themeModal = document.getElementById('themeModal');
@@ -3166,7 +3162,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         if (e.target === aboutModal) closeModal(aboutModal);
     });
 
-    // ========== عملکرد منوها ==========
     document.querySelectorAll('.menu-link[data-action]').forEach(link => {
         link.addEventListener('click', () => {
             const action = link.dataset.action;
@@ -3197,7 +3192,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         });
     });
 
-    // ========== دکمه‌های فونت ==========
     document.querySelectorAll('.font-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const size = parseInt(btn.dataset.size);
@@ -3209,7 +3203,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         });
     });
 
-    // ========== مناسبت شخصی ==========
     const personalModal = document.getElementById('personalModalOverlay');
     const personalDateInput = document.getElementById('personalDateInput');
     const personalDescInput = document.getElementById('personalDescInput');
@@ -3265,7 +3258,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         }, 1200);
     });
 
-    // ========== جستجو و فیلتر ==========
     const searchInput = document.getElementById('searchInput');
     const filterChips = document.getElementById('filterChips');
     let activeFilter = 'all';
@@ -3321,7 +3313,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         applyFilters();
     });
 
-    // ========== پنل مدیریت ==========
     const ADMIN_PASSWORD = 'Parsa3361';
     const overlay = document.getElementById('adminOverlay');
     const passwordScreen = document.getElementById('passwordScreen');
@@ -3463,7 +3454,6 @@ body[dir="ltr"] .admin-close { left: auto; right: 1rem; }
         });
     });
 
-    // ========== شروع ==========
     applyFontSize(currentFontSize);
     applyTheme(currentTheme);
     setLanguage(currentLang);
